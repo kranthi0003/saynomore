@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
+import { publicMetadata } from '../public-metadata';
 
 export default defineConfig(({ mode }) => ({
+  plugins: mode === 'demo' ? [publicMetadata('demo')] : [],
   base: mode === 'demo' && process.env.SITE_BASE
     ? `${process.env.SITE_BASE.replace(/\/$/, '')}/demo/`
     : './',

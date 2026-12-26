@@ -2,6 +2,7 @@
   "name": "saynomore",
   "private": true,
   "version": "0.2.0",
+  "homepage": "https://saynomore.app",
   "description": "Say No More: a private, self-hosted tool that finds subscription money leaks in your bank statements and helps you cancel them.",
   "license": "MIT",
   "type": "module",

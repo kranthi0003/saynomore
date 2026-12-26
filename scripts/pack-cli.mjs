@@ -10,7 +10,7 @@ const dir = mkdtempSync('dist/cli-');
 const dependencies = Object.fromEntries(Object.keys(server.dependencies)
   .map(name => [name, lock.packages[`node_modules/${name}`].version]));
 const pkg = {
-  name: 'saynomore', version, license: 'MIT', engines, private: true,
+  name: 'saynomore', version, homepage: root.homepage, license: 'MIT', engines, private: true,
   bin: { saynomore: 'cli.mjs' }, dependencies,
 };
 writeFileSync(`${dir}/package.json`, JSON.stringify(pkg, null, 2));

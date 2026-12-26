@@ -10,6 +10,7 @@ test.skip(!appUrl, 'Set APP_URL to a fresh self-hosted instance to run this spec
 
 test('self-hosted: set password, import a statement, decide and export', async ({ page }) => {
   await page.goto(appUrl!);
+  await expect(page.locator('link[rel=canonical], meta[property^="og:"]')).toHaveCount(0);
   for (const path of ['/health', '/api/health']) {
     const response = await page.request.get(new URL(path, appUrl!).href);
     expect(await response.json()).toEqual({ ok: true, version });

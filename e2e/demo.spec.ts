@@ -4,6 +4,18 @@ const demoUrl = (process.env.DEMO_URL ?? 'http://localhost:4319/').replace(/\/?$
 const charge = (page: import('@playwright/test').Page, name: string) =>
   page.getByRole('button', { name: new RegExp(`^${name}`) });
 
+test('public previews identify the canonical page without running JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  for (const path of ['', 'demo/']) {
+    await page.goto(`${demoUrl}${path}`);
+    const url = `https://saynomore.app/${path}`;
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', url);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://saynomore.app/screenshot.png');
+  }
+  await page.close();
+});
+
 test('landing page links to the demo and install guide @mobile', async ({ page }) => {
   await page.goto(demoUrl);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('subscriptions');

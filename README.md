@@ -8,9 +8,9 @@ Say No More reads your bank and credit card statements, finds every recurring ch
 
 It is self-hosted. Your statements never leave the machine you run it on.
 
-**[Try the live demo with fake data →](https://kranthi0003.github.io/saynomore/demo/)** · [Download for Mac](#macos) · [Docker](#docker) · [CLI](#command-line) · [Update an older clone](#updating-an-existing-clone)
+**[saynomore.app](https://saynomore.app/)** · [Try the demo with sample data](https://saynomore.app/demo/) · [Download for Mac, Docker or CLI](https://saynomore.app/#install) · [Update an older clone](#updating-an-existing-clone)
 
-![Say No More leak report](docs/screenshot.png)
+[![Your subscriptions: monthly estimate, charge history and subscriptions to review](https://saynomore.app/screenshot.png)](https://saynomore.app/demo/)
 
 ## What it does
 
@@ -26,7 +26,7 @@ It is self-hosted. Your statements never leave the machine you run it on.
 
 ## Download / Self-host
 
-Choose one install. All three run the same **Your subscriptions** interface as the demo,
+[Choose an install](https://saynomore.app/#install). All three run the same **Your subscriptions** interface as the demo,
 but start with an empty, password-protected database. Data is separate per install.
 [Latest release](https://github.com/kranthi0003/saynomore/releases/latest) · [SHA256 checksums](https://github.com/kranthi0003/saynomore/releases/latest/download/SHA256SUMS)
 
@@ -219,33 +219,13 @@ desktop           native macOS WebKit wrapper for the same server and web build
 The public demo is the same web app built with `--mode demo`. It runs the real detection engine in your browser
 on generated fake statements and has no server at all.
 
-## Cloudflare Workers (saynomore.app)
+## Public site
 
-The existing `saynomore-site` Worker serves **only** the landing page and fake-data demo
-from `packages/site/dist`. [wrangler.jsonc](wrangler.jsonc) declares both existing custom domains.
-No DNS or GitHub Pages custom-domain changes are needed.
-
-1. In Cloudflare, open **Workers & Pages → saynomore-site → Settings → Builds**. If
-   `kranthi0003/meeteor` is still connected, disconnect it from **this Worker only**.
-   Leave the separate `meeteor` Worker alone.
-2. Confirm `kranthi0003/saynomore` is connected. If it isn't listed, go to GitHub **Settings → Applications →
-   Installed GitHub Apps**, configure the Cloudflare GitHub App to allow access to `saynomore`,
-   then refresh the repository picker.
-3. Use production branch `main`, root `/`, watch paths `*` and the default dependency installation.
-   Leave **Build command** empty and set **Deploy command** to `npx wrangler deploy`.
-   Wrangler runs `SITE_BASE=/ npm run build:pages` before uploading assets. Setting the same
-   command in the dashboard would build twice.
-4. Save and trigger a production build of `main`. Check [the landing page](https://saynomore.app/),
-   [demo](https://saynomore.app/demo/) and [downloads](https://saynomore.app/#install).
-
-Both hosts serve the same files by default. Optionally, in the `saynomore.app` zone, create a
-[Single Redirect](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/)
-under **Rules → Redirect Rules**: wildcard `https://www.saynomore.app/*` to
-`https://saynomore.app/${1}`, status `301`, **Preserve query string** enabled.
-
-To check locally without deploying, run `npm ci && npx wrangler deploy --dry-run`.
-Without `SITE_BASE`, `npm run build:pages` uses relative paths
-for the existing [GitHub Pages site](https://kranthi0003.github.io/saynomore/).
+[saynomore.app](https://saynomore.app/) is deployed via Cloudflare Workers Builds from `main`.
+[Wrangler](wrangler.jsonc) runs `SITE_BASE=/ npm run build:pages` and publishes only the
+static files in `packages/site/dist`, not the statement-processing server.
+Use `npm ci && npx wrangler deploy --dry-run` to check the build locally.
+GitHub Pages remains a fallback using relative paths and the same canonical URLs.
 
 ## Contributing
 

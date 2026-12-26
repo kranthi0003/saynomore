@@ -1,6 +1,7 @@
 # Contributing to Say No More
 
-Thanks for helping people stop paying for things they forgot about. The two most valuable contributions don't need
+Try the [sample report](https://saynomore.app/demo/) or [run Say No More locally](https://saynomore.app/#install).
+The two most valuable contributions don't need
 any deep knowledge of the codebase:
 
 1. **Adding a service to the cancel database** (`packages/core/src/data/services.json`)
@@ -15,7 +16,7 @@ Bug reports with an *anonymized* sample of the statement lines that went wrong a
 npm install
 npm test           # vitest: core + server
 npm run typecheck
-npm run e2e        # optional: Playwright tests against the Pages demo
+npm run e2e        # optional: Playwright tests against a local build of the public demo
 npm run dev        # API on :8080 + UI on :5173
 ```
 

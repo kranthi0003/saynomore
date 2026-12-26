@@ -1,6 +1,8 @@
 # Security policy
 
 Say No More handles bank statements, so security reports are taken seriously.
+The [public site](https://saynomore.app/) and [read-only demo](https://saynomore.app/demo/)
+use sample data only. Import real statements only into [your own installation](https://saynomore.app/#install).
 
 ## Reporting a vulnerability
 
