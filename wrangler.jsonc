@@ -1,0 +1,11 @@
+{
+  "name": "saynomore-site",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./packages/site/dist"
+  },
+  "routes": [
+    { "pattern": "saynomore.app", "custom_domain": true },
+    { "pattern": "www.saynomore.app", "custom_domain": true }
+  ]
+}

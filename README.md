@@ -212,25 +212,38 @@ Layout:
 packages/core     parsing, detection, cancel kit, AI prompts (pure TypeScript, no I/O)
 packages/server   Fastify API + SQLite + auth, serves the web UI
 packages/web      the app UI (vanilla TS + Vite); also builds the read-only demo
-packages/site     the landing page published to GitHub Pages
+packages/site     the static landing page for Cloudflare Workers and GitHub Pages
 desktop           native macOS WebKit wrapper for the same server and web build
 ```
 
-The GitHub Pages demo is the same web app built with `--mode demo`. It runs the real detection engine in your browser
+The public demo is the same web app built with `--mode demo`. It runs the real detection engine in your browser
 on generated fake statements and has no server at all.
 
-## Custom domain (saynomore.app)
+## Cloudflare Workers (saynomore.app)
 
-The Pages site uses relative paths, so it works unchanged on a custom domain. To point `saynomore.app` at it:
+The existing `saynomore-site` Worker serves **only** the landing page and fake-data demo
+from `packages/site/dist`. [wrangler.jsonc](wrangler.jsonc) declares both existing custom domains.
+No DNS or GitHub Pages custom-domain changes are needed.
 
-1. Add a file `packages/site/public/CNAME` containing `saynomore.app` and push.
-2. At the DNS provider, for the apex domain add:
-   - `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA` records: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - Optionally `CNAME www → kranthi0003.github.io`
-3. In the repo go to **Settings → Pages → Custom domain**, enter `saynomore.app`, wait for the DNS check, then tick **Enforce HTTPS**.
+1. In Cloudflare, open **Workers & Pages → saynomore-site → Settings → Builds**. Disconnect
+   `kranthi0003/meeteor` from **this Worker only**. Leave the separate `meeteor` Worker alone.
+2. Connect `kranthi0003/saynomore`. If it isn't listed, go to GitHub **Settings → Applications →
+   Installed GitHub Apps**, configure the Cloudflare GitHub App to allow access to `saynomore`,
+   then refresh the repository picker.
+3. Select production branch `main`, use the repository root and Node.js 24 (`NODE_VERSION=24`
+   in build variables). Set **Build command** to `npm ci && SITE_BASE=/ npm run build:pages`
+   and **Deploy command** to `npx wrangler deploy`.
+4. Save and trigger a production build of `main`. Check [the landing page](https://saynomore.app/),
+   [demo](https://saynomore.app/demo/) and [downloads](https://saynomore.app/#install).
 
-> No DNS changes have been made yet. The domain currently redirects elsewhere.
+Both hosts serve the same files by default. Optionally, in the `saynomore.app` zone, create a
+[Single Redirect](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/)
+under **Rules → Redirect Rules**: wildcard `https://www.saynomore.app/*` to
+`https://saynomore.app/${1}`, status `301`, **Preserve query string** enabled.
+
+To check locally without deploying, run `npm ci && SITE_BASE=/ npm run build:pages` followed by
+`npx wrangler deploy --dry-run`. Without `SITE_BASE`, `npm run build:pages` uses relative paths
+for the existing [GitHub Pages site](https://kranthi0003.github.io/saynomore/).
 
 ## Contributing
 

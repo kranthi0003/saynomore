@@ -18,6 +18,9 @@ test('landing page links to the demo and install guide @mobile', async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: /Try the demo/ }).click();
   await expect(page.getByRole('button', { name: /Start review/ })).toBeInViewport();
+  await page.getByRole('link', { name: /Self-host/ }).click();
+  await expect(page).toHaveURL(`${demoUrl}#install`);
+  await expect(install).toBeInViewport();
 });
 
 test('subscription spending distinguishes actual charges from estimates @mobile', async ({ page }) => {
