@@ -34,10 +34,10 @@ export async function renderSettings(main: HTMLElement, ctx: Ctx): Promise<void>
     model.placeholder = { none: '', ollama: 'llama3.1:8b', openai: 'gpt-4o-mini', anthropic: 'claude-3-5-haiku-latest' }[p] ?? '';
     hint.textContent =
       p === 'ollama'
-        ? '🔒 Runs on your own hardware. Nothing leaves your network. Start it with: docker compose --profile ai up -d'
+        ? 'Use an Ollama server on your own network. Start the bundled one with: docker compose --profile ai up -d'
         : p === 'none'
           ? 'Say No More finds and flags subscriptions without any AI. AI only helps name cryptic merchants and polish emails.'
-          : '⚠️ Cloud AI: the specific items you choose to send (merchant names, amounts) leave your server. You will see exactly what is sent each time.';
+          : 'Cloud AI sends subscription details to your selected provider. Review each request before sending it.';
   };
   provider.addEventListener('change', syncProvider);
   syncProvider();
@@ -57,7 +57,8 @@ export async function renderSettings(main: HTMLElement, ctx: Ctx): Promise<void>
 
   main.replaceChildren();
   append(main, [
-    demo ? h('p', { class: 'callout callout-warn' }, '🧪 Demo mode: settings are not saved and AI is disabled.') : null,
+    h('h1', null, 'Settings'),
+    demo ? h('p', { class: 'callout' }, 'Sample data only. Settings are not saved and AI is disabled. ', h('a', { href: '#/report' }, 'Back to subscriptions')) : null,
     h(
       'form',
       {
@@ -68,7 +69,7 @@ export async function renderSettings(main: HTMLElement, ctx: Ctx): Promise<void>
           ctx.profile = profile;
         }, 'Profile saved'),
       },
-      h('h2', null, '🙋 You'),
+      h('h2', null, 'Your details'),
       h('p', { class: 'muted small' }, 'Used to fill in cancellation and refund emails. Stored on your server.'),
       h('div', { class: 'mapping-grid' },
         h('label', { class: 'field' }, h('span', null, 'Your name'), name),
@@ -87,7 +88,7 @@ export async function renderSettings(main: HTMLElement, ctx: Ctx): Promise<void>
           key.value = '';
         }, 'AI settings saved'),
       },
-      h('h2', null, '✨ Optional AI'),
+      h('h2', null, 'Optional AI'),
       h('label', { class: 'field' }, h('span', null, 'Provider'), provider),
       hint,
       h('div', { class: 'mapping-grid' },
@@ -104,7 +105,7 @@ export async function renderSettings(main: HTMLElement, ctx: Ctx): Promise<void>
       ? h(
           'section',
           { class: 'card stack' },
-          h('h2', null, '🙈 Hidden items'),
+          h('h2', null, 'Hidden items'),
           h('ul', { class: 'plain' }, ...report.hidden.map((x) =>
             h('li', { class: 'row' }, h('span', null, x.name), h('button', { class: 'btn btn-small btn-ghost', onClick: async () => { await ctx.api.updateSub(x.id, { dismissed: false }); toast(`${x.name} is back`); ctx.report = undefined; renderSettings(main, ctx); } }, 'Restore')),
           )),
@@ -121,7 +122,7 @@ export async function renderSettings(main: HTMLElement, ctx: Ctx): Promise<void>
               cur.value = next.value = '';
             }, 'Password changed. Other sessions were signed out.'),
           },
-          h('h2', null, '🔑 Password'),
+          h('h2', null, 'Password'),
           h('div', { class: 'mapping-grid' },
             h('label', { class: 'field' }, h('span', null, 'Current password'), cur),
             h('label', { class: 'field' }, h('span', null, 'New password (10+ characters)'), next),
@@ -131,7 +132,7 @@ export async function renderSettings(main: HTMLElement, ctx: Ctx): Promise<void>
     h(
       'section',
       { class: 'card stack danger' },
-      h('h2', null, '🧨 Delete all data'),
+      h('h2', null, 'Delete all data'),
       h('p', null, 'Removes every imported statement, transaction and decision from this server. Your login and settings stay.'),
       h('div', { class: 'row end' },
         h('button', {

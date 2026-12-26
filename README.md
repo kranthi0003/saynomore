@@ -19,9 +19,9 @@ It is self-hosted. Your statements never leave the machine you run it on.
 | 📥 **Imports statements** | CSV from most banks (auto-detects columns, dates, decimal style, debit/credit sign, currency, preambles). Presets for HDFC, ICICI, SBI, Axis, Kotak, Chase, Amex, Bank of America and Revolut. Text PDFs (beta), including password-protected ones. A column-mapping dialog for anything it can't figure out. |
 | 🔎 **Finds recurring charges** | Deterministic detection: groups by merchant, clusters amounts, infers cadence (weekly → yearly), tolerates skipped months and price changes. No AI needed. |
 | 🚩 **Flags leaks** | Price went up · Trial turned paid · Billed twice · Overlapping services (e.g. two music apps) · Annual renewal coming · Quiet drip · Unknown merchant · Stopped. |
-| ✅ **Builds a plan** | Mark each one Keep / Cancel / Downgrade and see what you save per month and per year. Bills (rent, EMIs, SIPs, utilities) are recognized and kept out of the savings math. |
+| ✅ **Builds a plan** | Review one charge at a time. Choose Keep, Plan to cancel or Downgrade and see estimated annual savings. Bills (rent, EMIs, SIPs, utilities) are listed separately. |
 | ✉️ **Cancel kit** | Direct cancel link, step-by-step instructions, dark-pattern warnings, cancellation and refund-request emails, and a calendar reminder (.ics) before the next charge. |
-| 📤 **Exports** | CSV and JSON of the report, so you keep your own records. |
+| 📤 **Exports** | Open **Report details and exports** for CSV, Markdown and a preview. |
 | 🤖 **Optional AI** | Identify cryptic merchants, write tailored emails and suggest cheaper alternatives. Uses local [Ollama](https://ollama.com) by default. You can bring your own OpenAI-compatible or Anthropic key, but you see exactly what is sent and approve it first. Only the details of that one subscription (merchant, amount, recent charge dates) are sent, never your statement. |
 
 ## Quick start (Docker)
@@ -33,6 +33,14 @@ docker compose up -d
 ```
 
 Open <http://localhost:8080>, set a password, and drop in your statements.
+
+**Your subscriptions** estimates monthly spending from active subscriptions. Select a bar
+to see charges found in that month of your statements, including annual payments when they
+were billed. The chart shows up to 12 months and excludes other recurring bills.
+Select **Start review** to go through flagged charges, or open any row to see its history.
+**All** includes subscriptions you've already reviewed, filters and other recurring payments.
+**My plan** shows estimated savings, cancellation instructions and a checklist. Nothing is
+cancelled automatically. Check off a change only after you make it with the provider.
 
 To also run a local AI model:
 

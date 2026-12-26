@@ -83,21 +83,3 @@ export function modal(title: string, body: Child, opts: { wide?: boolean; onClos
   dlg.showModal();
   return { close, el: dlg };
 }
-
-export function countUp(el: HTMLElement, to: number, format: (n: number) => string, ms = 900): void {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const from = Number(el.dataset.value ?? 0);
-  el.dataset.value = String(to);
-  if (reduce || from === to) {
-    el.textContent = format(to);
-    return;
-  }
-  const start = performance.now();
-  const tick = (now: number) => {
-    const p = Math.min(1, (now - start) / ms);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = format(from + (to - from) * eased);
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}

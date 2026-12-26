@@ -4,25 +4,31 @@ import type { ImportResult } from '../api';
 import type { Ctx } from '../main';
 
 export async function renderImport(main: HTMLElement, ctx: Ctx): Promise<void> {
+  if (ctx.api.demo) {
+    main.replaceChildren(h('section', { class: 'card empty' },
+      h('h1', null, 'This public demo is read-only'),
+      h('p', null, 'Use sample data here, or install Say No More to import your own statements privately.'),
+      h('a', { class: 'btn btn-primary', href: '#/report' }, 'Explore sample data'),
+      h('a', { href: '../#install' }, 'Installation guide'),
+    ));
+    return;
+  }
   const results = h('ul', { class: 'results', 'aria-live': 'polite' });
   const list = h('div', { class: 'imports' });
+  const history = h('section', { class: 'card' }, h('h2', null, 'Imported files'), list);
+  const viewReport = h('button', { class: 'btn btn-primary', onClick: () => ctx.go('#/report') }, 'Review subscriptions →');
   const pdfPassword = h('input', { class: 'input', type: 'password', autocomplete: 'off', placeholder: 'Only for password-protected PDFs', 'aria-label': 'PDF password' });
   const input = h('input', { type: 'file', multiple: true, accept: '.csv,.txt,.tsv,.pdf,text/csv,application/pdf', class: 'sr-only', id: 'file-input' });
   const drop = h(
     'label',
     { class: 'drop', for: 'file-input' },
     input,
-    h('span', { class: 'drop-emoji', 'aria-hidden': 'true' }, '📥'),
-    h('strong', null, 'Drop statements here, or click to choose'),
-    h('span', { class: 'muted' }, 'CSV works best. PDF is in beta. Add several months and accounts at once. Overlapping rows are de-duplicated.'),
+    h('strong', null, 'Choose files or drop them here'),
+    h('span', { class: 'muted' }, 'CSV or PDF (beta). Duplicate transactions are skipped.'),
   );
 
   const handle = async (files: File[]) => {
     if (!files.length) return;
-    if (ctx.api.demo) {
-      toast('This is the read-only demo. Self-host Say No More to import your own statements.', 'error');
-      return;
-    }
     drop.classList.add('busy');
     try {
       const res = await ctx.api.upload(files, pdfPassword.value || undefined);
@@ -52,6 +58,7 @@ export async function renderImport(main: HTMLElement, ctx: Ctx): Promise<void> {
 
   const refreshList = async () => {
     const { imports } = await ctx.api.imports();
+    viewReport.hidden = history.hidden = !imports.length;
     list.replaceChildren(
       imports.length
         ? h(
@@ -87,7 +94,7 @@ export async function renderImport(main: HTMLElement, ctx: Ctx): Promise<void> {
                           }
                         },
                       },
-                      '🗑️',
+                      'Delete',
                     ),
                   ),
                 ),
@@ -103,18 +110,17 @@ export async function renderImport(main: HTMLElement, ctx: Ctx): Promise<void> {
       'section',
       { class: 'card import' },
       h('h1', null, 'Import statements'),
-      h('p', null, 'Export a CSV from your bank or card account (usually under Statements or Download transactions). Six to twelve months finds yearly renewals too.'),
-      ctx.api.demo ? h('p', { class: 'callout callout-warn' }, '🧪 This public demo is read-only and uses fake sample data. Self-host Say No More to analyze your own statements privately.') : null,
+      h('p', { class: 'muted' }, 'Start with a few months of bank or credit card statements. CSV works best.'),
       drop,
-      h('label', { class: 'field narrow' }, h('span', null, 'PDF password (optional)'), pdfPassword),
+      h('details', null, h('summary', null, 'Password-protected PDF?'), h('label', { class: 'field narrow' }, 'Enter the password before choosing the file', pdfPassword)),
       results,
-      h('div', { class: 'row' }, h('button', { class: 'btn btn-primary', onClick: () => ctx.go('#/report') }, 'See my leak report →')),
+      viewReport,
     ),
-    h('section', { class: 'card' }, h('h2', null, 'Imported files'), list),
+    history,
     h(
-      'section',
-      { class: 'card muted-card' },
-      h('h2', null, 'Supported formats'),
+      'details',
+      { class: 'more' },
+      h('summary', null, 'Supported banks and formats'),
       h('p', null, 'Auto-detected: HDFC, ICICI, SBI, Axis, Kotak, Chase, American Express, Bank of America, Revolut, and most other CSVs with a date, description and amount (or debit/credit) column. Indian (1,23,456.78), US and European (1.234,56) number formats, DD/MM and MM/DD dates, and ₹, $, €, £ are all handled. If a file can\'t be read automatically, you\'ll be asked to pick the columns.'),
     ),
   );
@@ -126,13 +132,13 @@ function resultItem(r: ImportResult): HTMLElement {
     return h(
       'li',
       { class: 'result ok' },
-      h('strong', null, `✅ ${r.filename}`),
+      h('strong', null, r.filename),
       ` ${r.added} transactions added${r.duplicates ? `, ${r.duplicates} duplicates skipped` : ''}${r.preset ? ` (${r.preset})` : ''}.`,
       ...(r.warnings ?? []).map((w) => h('div', { class: 'muted small' }, w)),
     );
   }
-  if (r.status === 'needs-mapping') return h('li', { class: 'result warn' }, h('strong', null, `🧩 ${r.filename}`), ' needs a quick column check.');
-  return h('li', { class: 'result error' }, h('strong', null, `⚠️ ${r.filename}`), ` ${r.error ?? 'Could not import.'}`);
+  if (r.status === 'needs-mapping') return h('li', { class: 'result warn' }, h('strong', null, r.filename), ' needs a quick column check.');
+  return h('li', { class: 'result error' }, h('strong', null, r.filename), ` ${r.error ?? 'Could not import.'}`);
 }
 
 async function mapColumns(ctx: Ctx, r: ImportResult, results: HTMLElement): Promise<void> {
@@ -225,7 +231,7 @@ async function mapColumns(ctx: Ctx, r: ImportResult, results: HTMLElement): Prom
   update();
   await new Promise<void>((resolve) => {
     const dlg = modal(
-      `🧩 Which column is which? (${r.filename})`,
+      `Match columns in ${r.filename}`,
       h(
         'form',
         {

@@ -11,7 +11,7 @@ import {
   type IdentifyResult,
   type Subscription,
 } from '@saynomore/core';
-import { h, modal, toast, copyText, download } from '../dom';
+import { h, modal, toast, copyText, download, svg } from '../dom';
 import type { AiRequest, AiResponse } from '../api';
 import type { Ctx } from '../main';
 
@@ -35,18 +35,19 @@ export async function aiWithConsent(ctx: Ctx, task: 'identify' | 'email' | 'alte
   return new Promise((resolve) => {
     let settled = false;
     const send = h('button', { class: 'btn btn-primary' }, 'Send');
-    const where = info.leavesServer
-      ? h('p', { class: 'callout callout-warn' }, `⚠️ This goes to ${info.endpoint} (${info.provider}, model ${info.model}). It leaves your server.`)
-      : h('p', { class: 'callout callout-ok' }, `🔒 This goes to ${info.endpoint} (${info.provider}, model ${info.model}) on your own network.`);
+    const where = ctx.api.demo
+      ? h('p', { class: 'callout' }, 'Preview only. The demo never sends requests to AI providers.')
+      : h('p', { class: info.leavesServer ? 'callout callout-warn' : 'callout' },
+          `Destination: ${info.endpoint} (${info.provider}, model ${info.model}).${info.leavesServer ? ' This leaves your server.' : ''}`);
     const m = modal(
-      'Send to AI?',
+      ctx.api.demo ? 'AI request preview' : 'Send to AI?',
       h(
         'div',
         { class: 'stack' },
         where,
-        h('p', { class: 'muted small' }, 'Only the text below is sent. Not your statements.'),
+        h('p', { class: 'muted small' }, 'Subscription details for this request:'),
         h('pre', { class: 'pre pre-small' }, prompt!.user),
-        h('div', { class: 'row end' }, h('button', { class: 'btn btn-ghost', onClick: () => m.close() }, 'Cancel'), send),
+        ctx.api.demo ? null : h('div', { class: 'row end' }, h('button', { class: 'btn btn-ghost', onClick: () => m.close() }, 'Cancel'), send),
       ),
       { wide: true, onClose: () => !settled && resolve(null) },
     );
@@ -67,7 +68,28 @@ export async function aiWithConsent(ctx: Ctx, task: 'identify' | 'email' | 'alte
   });
 }
 
-export function openKit(ctx: Ctx, s: Subscription, onChange: () => void): void {
+export function chargeHistory(s: Subscription) {
+  const recent = s.charges.slice(-14);
+  const amounts = recent.map((c) => c.amount);
+  const min = Math.min(...amounts);
+  const range = Math.max(...amounts) - min;
+  const points = amounts.map((a, i) => `${4 + 112 * i / Math.max(1, amounts.length - 1)},${range ? 26 - 20 * (a - min) / range : 16}`);
+  return h('details', { class: 'charges' },
+    h('summary', null, `Charge history (${s.charges.length})`),
+    h('div', { class: 'row wrap muted small' },
+      `First charged ${s.firstSeen}`,
+      recent.length > 1 ? svg('svg', { viewBox: '0 0 120 32', width: 120, height: 32, class: 'spark', 'aria-hidden': 'true' },
+        svg('polyline', { points: points.join(' '), fill: 'none', stroke: 'currentColor', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }),
+      ) : null,
+    ),
+    h('table', { class: 'table' },
+      h('thead', null, h('tr', null, h('th', null, 'Date'), h('th', null, 'Amount'), h('th', null, 'Statement text'))),
+      h('tbody', null, ...[...s.charges].reverse().map((c) => h('tr', null, h('td', null, c.date), h('td', null, formatMoney(c.amount, s.currency)), h('td', { class: 'small' }, c.description)))),
+    ),
+  );
+}
+
+export function openKit(ctx: Ctx, s: Subscription): void {
   const service = getService(s.serviceId);
   const drafts = draftEmails(s, { yourName: ctx.profile?.name, accountEmail: ctx.profile?.email });
   let active: EmailKind = s.active ? 'cancel' : 'refund';
@@ -87,7 +109,7 @@ export function openKit(ctx: Ctx, s: Subscription, onChange: () => void): void {
   const alternatives = h('div', { class: 'alts' });
 
   modal(
-    `${s.emoji} ${s.name}`,
+    s.name,
     h(
       'div',
       { class: 'kit' },
@@ -105,29 +127,29 @@ export function openKit(ctx: Ctx, s: Subscription, onChange: () => void): void {
             h('ol', { class: 'steps' }, ...service.steps.map((st) => h('li', null, st))),
             h('a', { class: 'btn btn-primary', href: service.cancelUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Open the cancel page ↗'),
             service.darkPatterns?.length
-              ? h('div', { class: 'callout callout-warn' }, h('strong', null, '🪤 Watch out for'), h('ul', null, ...service.darkPatterns.map((d) => h('li', null, d))))
+              ? h('div', { class: 'callout callout-warn' }, h('strong', null, 'Watch out for'), h('ul', null, ...service.darkPatterns.map((d) => h('li', null, d))))
               : null,
-            service.refundNote ? h('p', { class: 'callout' }, `💸 ${service.refundNote}`) : null,
+            service.refundNote ? h('p', { class: 'muted small' }, service.refundNote) : null,
           )
         : h(
             'section',
             null,
             h('h3', null, 'How to cancel'),
             h('p', null, `This merchant isn't in the cancel database yet. Look up "${s.sampleDescriptor}" in your email for the original sign-up receipt, then cancel from the account page. Use the email below if there's no self-serve option.`),
-            h('p', { class: 'muted small' }, 'Know the steps? Add this service to the community database (see CONTRIBUTING.md).'),
           ),
-      s.currency === 'INR' ? h('p', { class: 'callout' }, `🇮🇳 ${UPI_MANDATE_TIP}`) : null,
+      s.currency === 'INR' ? h('details', { class: 'callout' },
+        h('summary', null, 'Check UPI AutoPay or card mandates separately'), h('p', null, UPI_MANDATE_TIP)) : null,
       h(
-        'section',
-        null,
-        h('h3', null, 'Ready-to-send emails'),
+        'details',
+        { class: 'kit-emails', open: !s.active },
+        h('summary', null, 'Cancellation and refund emails'),
         tabs,
         h('label', { class: 'field' }, h('span', null, 'Subject'), subject),
         body,
         h(
           'div',
           { class: 'row wrap' },
-          h('button', { class: 'btn', onClick: () => copyText(`Subject: ${subject.value}\n\n${body.value}`, 'Email copied') }, '📋 Copy email'),
+          h('button', { class: 'btn', onClick: () => copyText(`Subject: ${subject.value}\n\n${body.value}`, 'Email copied') }, 'Copy email'),
           h(
             'button',
             {
@@ -143,7 +165,7 @@ export function openKit(ctx: Ctx, s: Subscription, onChange: () => void): void {
                 toast('Email tailored by AI. Please read it before sending.');
               },
             },
-            '✨ Tailor with AI',
+            ctx.api.demo ? 'Preview AI request' : 'Tailor with AI',
           ),
         ),
       ),
@@ -173,7 +195,7 @@ export function openKit(ctx: Ctx, s: Subscription, onChange: () => void): void {
                       'text/calendar',
                     ),
                 },
-                `📅 Remind me ${lead} days before ${s.nextCharge}`,
+                `Remind me ${lead} days before ${s.nextCharge}`,
               )
             : null,
           h(
@@ -191,22 +213,14 @@ export function openKit(ctx: Ctx, s: Subscription, onChange: () => void): void {
                 );
               },
             },
-            '💡 Cheaper alternatives (AI)',
+            ctx.api.demo ? 'Preview AI alternatives request' : 'Cheaper alternatives (AI)',
           ),
         ),
         alternatives,
       ),
-      h(
-        'details',
-        { class: 'charges' },
-        h('summary', null, `All ${s.charges.length} charges`),
-        h('table', { class: 'table' },
-          h('thead', null, h('tr', null, h('th', null, 'Date'), h('th', null, 'Amount'), h('th', null, 'Statement text'))),
-          h('tbody', null, ...[...s.charges].reverse().map((c) => h('tr', null, h('td', null, c.date), h('td', null, formatMoney(c.amount, s.currency)), h('td', { class: 'small' }, c.description)))),
-        ),
-      ),
+      chargeHistory(s),
     ),
-    { wide: true, onClose: onChange },
+    { wide: true },
   );
   show();
 }
@@ -220,7 +234,7 @@ export function openRename(ctx: Ctx, s: Subscription): void {
     ...SERVICES.map((svc) => h('option', { value: svc.id, selected: svc.id === s.serviceId }, `${svc.emoji} ${svc.name}`)),
   );
   const m = modal(
-    '🏷️ Who is this?',
+    'Identify this merchant',
     h(
       'form',
       {
@@ -249,7 +263,7 @@ export function openRename(ctx: Ctx, s: Subscription): void {
               await identifyWithAi(ctx, [s]);
             },
           },
-          '✨ Ask AI',
+          ctx.api.demo ? 'Preview AI request' : 'Ask AI',
         ),
         h('button', { class: 'btn btn-primary', type: 'submit' }, 'Save'),
       ),
@@ -271,7 +285,7 @@ export async function identifyWithAi(ctx: Ctx, items: Subscription[]): Promise<v
     return { s, r, check };
   });
   const m = modal(
-    '✨ AI thinks these are…',
+    'Suggested merchants',
     h(
       'div',
       { class: 'stack' },

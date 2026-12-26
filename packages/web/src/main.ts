@@ -35,68 +35,54 @@ const ctx: Ctx = {
 };
 
 const ROUTES: Record<string, { title: string; render: (m: HTMLElement, c: Ctx) => Promise<void> }> = {
-  '#/report': { title: 'Leak report', render: renderReport },
+  '#/report': { title: 'Subscriptions', render: renderReport },
   '#/import': { title: 'Import', render: renderImport },
   '#/settings': { title: 'Settings', render: renderSettings },
 };
+
+function sampleMenu(demo: DemoApi) {
+  const menu = h('select', { class: 'select', 'aria-label': 'Demo sample' },
+    h('option', { value: 'IN', selected: demo.sample === 'IN' }, 'Demo: India (₹)'),
+    h('option', { value: 'US', selected: demo.sample === 'US' }, 'Demo: US ($)'),
+  );
+  menu.addEventListener('change', () => {
+    demo.load(menu.value === 'US' ? 'US' : 'IN');
+    ctx.report = undefined;
+    ctx.go('#/report');
+  });
+  return menu;
+}
 
 function shell(): void {
   const nav = h(
     'nav',
     { class: 'nav', 'aria-label': 'Main' },
-    ...Object.entries(ROUTES).map(([hash, r]) => h('a', { href: hash, class: 'nav-link', 'data-hash': hash }, r.title)),
-    api.demo
-      ? null
-      : h(
-          'button',
-          {
-            class: 'nav-link as-button',
+    api instanceof DemoApi
+      ? [sampleMenu(api), h('a', { class: 'demo-cta', href: '../#install' }, 'Self-host →')]
+      : [
+          ...Object.entries(ROUTES).map(([hash, r]) => h('a', { href: hash, class: 'nav-link', 'data-hash': hash }, r.title)),
+          h('button', {
+            class: 'nav-link',
             onClick: async () => {
               await api.logout();
               boot();
             },
-          },
-          'Sign out',
-        ),
+          }, 'Sign out'),
+        ],
   );
-  const demoBar = api.demo
-    ? h(
-        'div',
-        { class: 'demo-bar', role: 'note' },
-        h('span', null, '🧪 Live demo with ', h('strong', null, 'fake'), ' data. Nothing is uploaded or saved.'),
-        h(
-          'span',
-          { class: 'demo-switch' },
-          'Sample: ',
-          ...(['IN', 'US'] as const).map((k) =>
-            h(
-              'button',
-              {
-                class: 'chip chip-small',
-                'aria-pressed': String((api as DemoApi).sample === k),
-                onClick: (e: Event) => {
-                  (api as DemoApi).load(k);
-                  document.querySelectorAll('.demo-switch .chip').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-                  ctx.report = undefined;
-                  route();
-                },
-              },
-              k === 'IN' ? '🇮🇳 India (₹)' : '🇺🇸 US ($)',
-            ),
-          ),
-        ),
-        h('a', { href: '../#install', class: 'demo-cta' }, 'Self-host it →'),
-      )
-    : null;
   main = h('main', { id: 'main', tabindex: '-1' });
   root.replaceChildren(
-    demoBar ?? '',
-    h('header', { class: 'top' }, h('a', { class: 'logo', href: '#/report', 'aria-label': 'Say No More home' }, h('span', { class: 'logo-hand', 'aria-hidden': 'true' }, '✋'), 'say no more.'), nav),
+    h('header', { class: api.demo ? 'top demo' : 'top' },
+      h('a', { class: 'logo', href: '#/report', 'aria-label': 'Say No More home' }, h('img', { src: './favicon.svg', alt: '' }), 'Say No More'),
+      nav,
+    ),
     main,
     h(
       'footer',
       { class: 'foot' },
-      h('span', null, '🔒 ', api.demo ? 'Demo runs entirely in your browser with fake data.' : 'Self-hosted. Your statements never leave this server.'),
+      h('span', null, api.demo ? 'Sample data only. Changes reset on reload.' : 'Self-hosted. Your statements stay on this server.'),
+      api.demo ? h('a', { href: '#/settings' }, 'Demo settings') : null,
+      api.demo ? h('a', { class: 'mobile-install', href: '../#install' }, 'Self-host →') : null,
       h('a', { href: 'https://github.com/kranthi0003/saynomore', target: '_blank', rel: 'noopener noreferrer' }, 'Open source (MIT)'),
     ),
   );
@@ -104,7 +90,10 @@ function shell(): void {
 
 async function route(): Promise<void> {
   const hash = ROUTES[location.hash] ? location.hash : '#/report';
-  document.querySelectorAll('.nav-link[data-hash]').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('data-hash') === hash));
+  document.querySelectorAll('.nav-link[data-hash]').forEach((a) => {
+    if (a.getAttribute('data-hash') === hash) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
   document.title = `${ROUTES[hash].title} · Say No More`;
   try {
     if (!ctx.profile) ctx.profile = (await api.settings()).profile;

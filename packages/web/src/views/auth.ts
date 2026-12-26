@@ -27,13 +27,12 @@ export function renderAuth(root: HTMLElement, api: Api, needsSetup: boolean, don
             }
           },
         },
-        h('div', { class: 'logo big' }, h('span', { class: 'logo-hand', 'aria-hidden': 'true' }, '✋'), 'say no more.'),
-        h('h1', null, needsSetup ? 'Welcome! Lock it down first.' : 'Welcome back'),
-        h('p', { class: 'muted' }, needsSetup ? 'Set a password for this Say No More server. Your statements live here, so pick a strong one (10+ characters).' : 'Sign in to see your money leak report.'),
+        h('div', { class: 'logo' }, h('img', { src: './favicon.svg', alt: '' }), 'Say No More'),
+        h('h1', null, needsSetup ? 'Create a password' : 'Welcome back'),
+        h('p', { class: 'muted' }, needsSetup ? 'Use at least 10 characters to protect your statements on this server.' : 'Sign in to review your subscriptions.'),
         h('label', { class: 'field', for: 'password' }, h('span', null, 'Password'), pw),
         pw2 ? h('label', { class: 'field', for: 'password2' }, h('span', null, 'Repeat password'), pw2) : null,
         btn,
-        h('p', { class: 'muted small center' }, '🔒 Self-hosted. Your data stays on this server.'),
       ),
     ),
   );
