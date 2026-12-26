@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { sampleStatementUS } from '../packages/core/src/demo';
+import { createRequire } from 'node:module';
+
+const { version } = createRequire(import.meta.url)('../package.json');
 
 // Runs against a FRESH self-hosted instance: APP_URL=http://127.0.0.1:8080 npx playwright test e2e/app.spec.ts
 const appUrl = process.env.APP_URL;
@@ -7,6 +10,10 @@ test.skip(!appUrl, 'Set APP_URL to a fresh self-hosted instance to run this spec
 
 test('self-hosted: set password, import a statement, decide and export', async ({ page }) => {
   await page.goto(appUrl!);
+  for (const path of ['/health', '/api/health']) {
+    const response = await page.request.get(new URL(path, appUrl!).href);
+    expect(await response.json()).toEqual({ ok: true, version });
+  }
   await expect(page.getByRole('heading', { name: 'Create a password' })).toBeVisible();
   await page.fill('#password', 'a very good password');
   await page.fill('#password2', 'a very good password');
@@ -18,6 +25,10 @@ test('self-hosted: set password, import a statement, decide and export', async (
   await expect(page.locator('.result.ok')).toContainText('Chase credit card');
 
   await page.getByRole('button', { name: /Review subscriptions/ }).click();
+  await expect(page.getByRole('contentinfo')).toContainText(`v${version}`);
+  await expect(page.getByRole('heading', { name: 'Your subscriptions' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Monthly estimate' })).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'Subscription charges by month' })).toBeVisible();
   const nyt = page.getByRole('button', { name: /The New York Times/ });
   await expect(nyt).toContainText('Price went up');
   await nyt.click();

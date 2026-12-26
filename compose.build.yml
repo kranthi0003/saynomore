@@ -1,0 +1,6 @@
+# docker compose -f docker-compose.yml -f compose.build.yml up -d --build
+services:
+  saynomore:
+    image: saynomore:source
+    build: .
+    pull_policy: build

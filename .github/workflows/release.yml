@@ -1,4 +1,4 @@
-name: Release image
+name: Release Say No More
 
 on:
   push:
@@ -6,10 +6,64 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check tag and Compose image
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          test "$(docker compose config --images)" = "ghcr.io/$GITHUB_REPOSITORY:${GITHUB_REF_NAME#v}"
+      - run: npm ci
+      - run: npm run typecheck && npm test && npm run pack:cli
+      - name: Exercise installed CLI
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/cli" --ignore-scripts ./dist/saynomore.tgz
+          test "$("$RUNNER_TEMP/cli/bin/saynomore" --version)" = "${GITHUB_REF_NAME#v}"
+          npx playwright install --with-deps chromium
+          DATA_DIR="$RUNNER_TEMP/trial" "$RUNNER_TEMP/cli/bin/saynomore" start --port 4867 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 12 --retry-connrefused -fsS http://127.0.0.1:4867/health
+          APP_URL=http://127.0.0.1:4867 npm run e2e
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli
+          path: dist/saynomore.tgz
+
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build
+      - run: bash desktop/build.sh
+      - name: Mount the DMG and load the native WebKit setup screen
+        run: bash desktop/smoke.sh dist/SayNoMore-*.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.runner }}
+          path: dist/SayNoMore-*.dmg
+          compression-level: 0
+
   image:
+    needs: cli
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,3 +89,35 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+      - name: Smoke-test the published Compose image
+        run: |
+          docker compose up -d --wait
+          curl -fsS http://127.0.0.1:8080/health | jq -e --arg version "${GITHUB_REF_NAME#v}" '.ok and .version == $version'
+          docker compose down -v
+
+  publish:
+    needs: [cli, mac, image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: 'mac-*'
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: cli
+          path: dist
+      - name: Publish verified downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp docker-compose.yml scripts/install.sh dist/
+          cd dist
+          sha256sum SayNoMore-arm64.dmg SayNoMore-x64.dmg saynomore.tgz install.sh docker-compose.yml > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Say No More $GITHUB_REF_NAME" \
+            --notes "Choose arm64 for Apple Silicon or x64 for Intel (macOS 14+). The Mac apps are ad-hoc signed, not notarized. See the README for first launch, CLI and Docker instructions. Container: ghcr.io/$GITHUB_REPOSITORY:${GITHUB_REF_NAME#v}." \
+            SayNoMore-arm64.dmg SayNoMore-x64.dmg saynomore.tgz install.sh docker-compose.yml SHA256SUMS

@@ -1,8 +1,6 @@
 services:
   saynomore:
-    build: .
-    image: saynomore:local
-    container_name: saynomore
+    image: ghcr.io/kranthi0003/saynomore:0.2.0
     restart: unless-stopped
     # Only reachable from this machine by default. See README ("Exposing it on your network").
     ports:
@@ -23,7 +21,6 @@ services:
   # Optional local AI. Start with: docker compose --profile ai up -d
   ollama:
     image: ollama/ollama:latest
-    container_name: saynomore-ollama
     profiles: ["ai"]
     restart: unless-stopped
     volumes:

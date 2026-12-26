@@ -6,6 +6,7 @@ import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
 import { existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
+import pkg from '../../../package.json' with { type: 'json' };
 import {
   alternativesPrompt,
   analyze,
@@ -108,7 +109,9 @@ export async function buildApp({ config, store = new Store(config.dataDir), fetc
     if (!authed(req)) return reply.code(401).send({ error: 'Please sign in.' });
   });
 
-  app.get('/api/health', async () => ({ ok: true }));
+  const health = async () => ({ ok: true, version: pkg.version });
+  app.get('/health', health);
+  app.get('/api/health', health);
 
   // ---- Auth -------------------------------------------------------------------------------
   const loginLimit = { rateLimit: { max: 10, timeWindow: '1 minute' } };

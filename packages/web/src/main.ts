@@ -1,6 +1,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/dm-sans';
 import './style.css';
+import { version } from '../../../package.json';
 import type { Report } from '@saynomore/core';
 import { AuthError, DemoApi, HttpApi, type Api, type Profile } from './api';
 import { h, toast } from './dom';
@@ -83,7 +84,7 @@ function shell(): void {
       h('span', null, api.demo ? 'Sample data only. Changes reset on reload.' : 'Self-hosted. Your statements stay on this server.'),
       api.demo ? h('a', { href: '#/settings' }, 'Demo settings') : null,
       api.demo ? h('a', { class: 'mobile-install', href: '../#install' }, 'Self-host →') : null,
-      h('a', { href: 'https://github.com/kranthi0003/saynomore', target: '_blank', rel: 'noopener noreferrer' }, 'Open source (MIT)'),
+      h('a', { href: 'https://github.com/kranthi0003/saynomore', target: '_blank', rel: 'noopener noreferrer' }, `Say No More v${version} · MIT`),
     ),
   );
 }

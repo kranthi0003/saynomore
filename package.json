@@ -1,7 +1,7 @@
 {
   "name": "saynomore",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Say No More: a private, self-hosted tool that finds subscription money leaks in your bank statements and helps you cancel them.",
   "license": "MIT",
   "type": "module",
@@ -17,6 +17,7 @@
   "scripts": {
     "dev": "npm run dev -w @saynomore/server & npm run dev -w @saynomore/web",
     "build": "npm run build -w @saynomore/web && npm run build -w @saynomore/server",
+    "pack:cli": "npm run build && node scripts/pack-cli.mjs",
     "build:pages": "npm run build -w @saynomore/site && npm run build:demo -w @saynomore/web",
     "samples": "tsx scripts/write-samples.ts",
     "start": "npm run start -w @saynomore/server",

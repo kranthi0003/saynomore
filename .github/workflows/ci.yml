@@ -25,6 +25,7 @@ jobs:
       - run: npm run e2e
       - name: Self-hosted end-to-end (Docker)
         run: |
+          export COMPOSE_FILE=docker-compose.yml:compose.build.yml
           docker compose up -d --build --wait
           APP_URL=http://127.0.0.1:8080 npx playwright test e2e/app.spec.ts --project desktop
           docker compose down -v
