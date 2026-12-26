@@ -23,7 +23,11 @@ figcaption { text-align: center; font-size: 0.86rem; padding-top: 0.9rem; }
 .section h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); font-weight: 450; }
 .section h3 { font-size: 1.15rem; margin-bottom: 0.55rem; }
 .section p { margin-top: 0.75rem; max-width: 42ch; }
-.section a { color: var(--ink); }
+.section a:not(.btn) { color: var(--ink); }
+.mac-downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+#install details:first-of-type { border-top: var(--line); margin-top: 1.5rem; }
+#install summary { font-weight: 500; }
+#install summary + p { margin-top: 0; }
 .steps { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
 .steps li { counter-increment: step; }
 .steps li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--accent); font-size: 0.8rem; margin-bottom: 1rem; }

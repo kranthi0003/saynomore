@@ -7,7 +7,14 @@ const charge = (page: import('@playwright/test').Page, name: string) =>
 test('landing page links to the demo and install guide @mobile', async ({ page }) => {
   await page.goto(demoUrl);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('subscriptions');
+  await page.getByRole('link', { name: 'Download / Self-host' }).click();
+  const install = page.locator('#install');
+  await expect(install.getByRole('link', { name: /Apple Silicon/ })).toHaveAttribute('href', /latest\/download\/SayNoMore-arm64\.dmg$/);
+  await expect(install.getByRole('link', { name: /Intel Mac/ })).toHaveAttribute('href', /latest\/download\/SayNoMore-x64\.dmg$/);
+  await install.getByText('Docker & Compose').click();
   await expect(page.locator('#install-cmd')).toContainText('docker compose up -d');
+  await install.getByText('Command line', { exact: true }).click();
+  await expect(page.locator('#cli-cmd')).toContainText('saynomore.tgz start --port');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: /Try the demo/ }).click();
   await expect(page.getByRole('button', { name: /Start review/ })).toBeInViewport();

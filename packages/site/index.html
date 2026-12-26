@@ -19,7 +19,7 @@
       <nav aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
-        <a href="#install">Install</a>
+        <a href="#install">Download</a>
       </nav>
       <a class="btn btn-ghost btn-small" href="https://github.com/kranthi0003/saynomore">GitHub ↗</a>
     </header>
@@ -30,7 +30,7 @@
         <p>Spot price hikes and double charges in your bank statements. Decide what to keep, all on your own server.</p>
         <div class="cta">
           <a class="btn btn-primary" href="./demo/">Try the demo →</a>
-          <a class="btn" href="#install">Install with Docker</a>
+          <a class="btn" href="#install">Download / Self-host</a>
         </div>
       </section>
 
@@ -52,18 +52,45 @@
 
       <section class="section split" id="install">
         <div>
-          <h2>Run it yourself</h2>
-          <p>Start Docker, then run these commands. Open <a href="http://localhost:8080">localhost:8080</a> and create a password.</p>
+          <h2>Download / Self-host</h2>
+          <p>Same subscription review, three ways to run it. Each install keeps its own data.</p>
+          <p class="small"><a href="https://github.com/kranthi0003/saynomore/releases/latest">Release notes</a> · <a href="https://github.com/kranthi0003/saynomore/releases/latest/download/SHA256SUMS">Checksums</a></p>
         </div>
         <div>
-          <div class="code">
-            <pre id="install-cmd">git clone https://github.com/kranthi0003/saynomore.git
+          <h3>Download for Mac</h3>
+          <p>macOS 14 or later. No Docker or Node.js required.</p>
+          <div class="mac-downloads">
+            <a class="btn btn-primary" href="https://github.com/kranthi0003/saynomore/releases/latest/download/SayNoMore-arm64.dmg">Apple Silicon ↓</a>
+            <a class="btn" href="https://github.com/kranthi0003/saynomore/releases/latest/download/SayNoMore-x64.dmg">Intel Mac ↓</a>
+          </div>
+          <p class="small">Open the DMG and drag Say No More into Applications. This build isn’t notarized. If macOS blocks it, <a href="https://github.com/kranthi0003/saynomore#macos">see first-launch instructions</a>.</p>
+          <details>
+            <summary>Docker &amp; Compose</summary>
+            <p>Start Docker, then run this in a new directory. Open <a href="http://127.0.0.1:8080">127.0.0.1:8080</a>.</p>
+            <div class="code">
+              <pre id="compose-cmd">curl -fsSLO https://github.com/kranthi0003/saynomore/releases/latest/download/docker-compose.yml &amp;&amp; docker compose up -d</pre>
+              <button class="btn btn-small" data-copy="compose-cmd">Copy</button>
+            </div>
+            <p>Or clone the repository:</p>
+            <div class="code">
+              <pre id="install-cmd">git clone https://github.com/kranthi0003/saynomore.git
 cd saynomore
 docker compose up -d</pre>
-            <button class="btn btn-small" data-copy="install-cmd">Copy</button>
-          </div>
+              <button class="btn btn-small" data-copy="install-cmd">Copy</button>
+            </div>
+            <p class="small"><a href="https://github.com/kranthi0003/saynomore/releases/latest/download/docker-compose.yml">Download Compose file ↓</a> · <a href="https://github.com/kranthi0003/saynomore#updating-an-existing-clone">Update an older install</a></p>
+          </details>
           <details>
-            <summary>Optional local AI with Ollama</summary>
+            <summary>Command line</summary>
+            <p>With Node.js 22.13+ and npm, run the GitHub release directly. Open <a href="http://127.0.0.1:8080">127.0.0.1:8080</a>.</p>
+            <div class="code">
+              <pre id="cli-cmd">npx --yes https://github.com/kranthi0003/saynomore/releases/latest/download/saynomore.tgz start --port 8080</pre>
+              <button class="btn btn-small" data-copy="cli-cmd">Copy</button>
+            </div>
+            <p class="small"><a href="https://github.com/kranthi0003/saynomore/releases/latest/download/saynomore.tgz">Download CLI ↓</a> · <a href="https://github.com/kranthi0003/saynomore/releases/latest/download/install.sh">Installer script ↓</a></p>
+          </details>
+          <details>
+            <summary>Local AI with Docker Compose</summary>
             <div class="code">
               <pre id="install-ai">docker compose --profile ai up -d
 docker compose exec ollama ollama pull llama3.1:8b</pre>

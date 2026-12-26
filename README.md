@@ -8,7 +8,7 @@ Say No More reads your bank and credit card statements, finds every recurring ch
 
 It is self-hosted. Your statements never leave the machine you run it on.
 
-**[Try the live demo with fake data →](https://kranthi0003.github.io/saynomore/demo/)** · [Landing page](https://kranthi0003.github.io/saynomore/)
+**[Try the live demo with fake data →](https://kranthi0003.github.io/saynomore/demo/)** · [Download for Mac](#macos) · [Docker](#docker) · [CLI](#command-line) · [Update an older clone](#updating-an-existing-clone)
 
 ![Say No More leak report](docs/screenshot.png)
 
@@ -24,7 +24,36 @@ It is self-hosted. Your statements never leave the machine you run it on.
 | 📤 **Exports** | Open **Report details and exports** for CSV, Markdown and a preview. |
 | 🤖 **Optional AI** | Identify cryptic merchants, write tailored emails and suggest cheaper alternatives. Uses local [Ollama](https://ollama.com) by default. You can bring your own OpenAI-compatible or Anthropic key, but you see exactly what is sent and approve it first. Only the details of that one subscription (merchant, amount, recent charge dates) are sent, never your statement. |
 
-## Quick start (Docker)
+## Download / Self-host
+
+Choose one install. All three run the same **Your subscriptions** interface as the demo,
+but start with an empty, password-protected database. Data is separate per install.
+[Latest release](https://github.com/kranthi0003/saynomore/releases/latest) · [SHA256 checksums](https://github.com/kranthi0003/saynomore/releases/latest/download/SHA256SUMS)
+
+### macOS
+
+**[Download for Apple Silicon](https://github.com/kranthi0003/saynomore/releases/latest/download/SayNoMore-arm64.dmg)** · **[Download for Intel](https://github.com/kranthi0003/saynomore/releases/latest/download/SayNoMore-x64.dmg)**
+
+Requires macOS 14 or newer. Check **Apple menu → About This Mac** for your chip.
+Open the DMG, drag **Say No More** to Applications and launch it. The app includes Node.js
+and runs a local server on an automatically chosen loopback port. No Docker needed.
+Quitting the app stops the server. Data stays in `~/Library/Application Support/Say No More/`.
+
+This community build is ad-hoc signed, **not Apple notarized**. Check the downloaded file
+with `shasum -a 256 ~/Downloads/SayNoMore-arm64.dmg` (substitute `x64` for Intel) against
+the release checksums. If you trust the download and Gatekeeper blocks it, right-click
+the app and choose **Open**. On newer macOS versions, after the first launch attempt,
+use **System Settings → Privacy & Security → Open Anyway** for Say No More.
+
+### Docker
+
+For a fresh install, run this in an **empty directory** with Docker Compose:
+
+```sh
+curl -fsSLO https://github.com/kranthi0003/saynomore/releases/latest/download/docker-compose.yml && docker compose up -d
+```
+
+Or clone the repository:
 
 ```sh
 git clone https://github.com/kranthi0003/saynomore.git
@@ -32,7 +61,61 @@ cd saynomore
 docker compose up -d
 ```
 
-Open <http://localhost:8080>, set a password, and drop in your statements.
+For plain Docker without Compose (Linux amd64 or arm64):
+
+```sh
+docker run -d --name saynomore-app --restart unless-stopped -p 127.0.0.1:8080:8080 -v saynomore-data:/data ghcr.io/kranthi0003/saynomore:0.2.0
+```
+
+Open <http://127.0.0.1:8080>. If the port is busy, use `SAYNOMORE_PORT=8081 docker compose up -d`
+or change the **first** port in `docker run`.
+
+### Updating an existing clone
+
+Run these commands **inside your original clone** so Compose keeps using the same project and database:
+
+```sh
+git pull --ff-only
+docker compose pull saynomore
+docker compose up -d --wait
+curl -fsS http://127.0.0.1:8080/health
+```
+
+Reload the browser. The footer and `/health` should show `0.2.0` for this release.
+Old Compose files reused `saynomore:local` even after pulling new source. The new default
+uses the published version instead. No need to delete the old image or database.
+**Do not run `docker compose down -v` when upgrading**: it removes the data.
+For a standalone Compose download, replace the YAML in the same directory instead of using `git pull`.
+
+To build your checked-out source instead of using the published image:
+
+```sh
+docker compose -f docker-compose.yml -f compose.build.yml up -d --build
+```
+
+### Command line
+
+Requires Node.js 22.13+ and npm (Node 24 LTS recommended). This is a **GitHub Release**
+package, not an npm registry listing. Start it directly:
+
+```sh
+npx --yes https://github.com/kranthi0003/saynomore/releases/latest/download/saynomore.tgz start --port 8080
+```
+
+Or [review the installer](https://github.com/kranthi0003/saynomore/releases/latest/download/install.sh)
+and install the `saynomore` command on macOS or Linux:
+
+```sh
+curl -fsSL https://github.com/kranthi0003/saynomore/releases/latest/download/install.sh | sh
+```
+
+The installer starts the server immediately. Open <http://127.0.0.1:8080>.
+Stop with Ctrl+C. Add `~/.local/bin` to `PATH` and use `saynomore start --port 8080` next time.
+The CLI only listens on loopback and stores its database in `~/.saynomore` unless `DATA_DIR` is set.
+
+## Review your subscriptions
+
+Set a password and import a few months of statements.
 
 **Your subscriptions** estimates monthly spending from active subscriptions. Select a bar
 to see charges found in that month of your statements, including annual payments when they
@@ -42,14 +125,16 @@ Select **Start review** to go through flagged charges, or open any row to see it
 **My plan** shows estimated savings, cancellation instructions and a checklist. Nothing is
 cancelled automatically. Check off a change only after you make it with the provider.
 
-To also run a local AI model:
+### Optional local AI
+
+For Docker Compose:
 
 ```sh
 docker compose --profile ai up -d
-docker exec saynomore-ollama ollama pull llama3.1:8b
+docker compose exec ollama ollama pull llama3.1:8b
 ```
 
-Already running Ollama on the host? Skip the profile and set `OLLAMA_URL=http://host.docker.internal:11434` in `.env`
+Mac and CLI installs can use Ollama at `http://localhost:11434`. Already running Ollama on the Docker host? Skip the profile and set `OLLAMA_URL=http://host.docker.internal:11434` in `.env`
 (on Linux, also add `extra_hosts: ["host.docker.internal:host-gateway"]` to the service).
 
 ### Getting your statements
@@ -84,10 +169,13 @@ If you really want plain HTTP on your LAN, change the port to `"8080:8080"` in `
 
 ### Backups
 
-All data lives in the `saynomore-data` volume (`/data/saynomore.db`). Back it up with:
+For Compose, data lives in the project's `saynomore-data` volume (`/data/saynomore.db`).
+In the original Compose directory, stop the app and copy the entire data folder, including any SQLite sidecar files:
 
 ```sh
-docker run --rm -v saynomore_saynomore-data:/data -v "$PWD":/backup alpine cp /data/saynomore.db /backup/
+docker compose stop saynomore
+docker compose cp saynomore:/data ./saynomore-backup
+docker compose start saynomore
 ```
 
 Or use **Settings → Delete all data** to wipe it.
@@ -113,6 +201,9 @@ npm run typecheck
 npm run e2e            # Playwright: builds the Pages site and tests the demo
 APP_URL=http://127.0.0.1:8080 npx playwright test e2e/app.spec.ts   # full self-hosted flow (needs a fresh instance)
 npm run samples -- /tmp/samples   # write fake HDFC and Chase statements to try imports
+npm run pack:cli       # builds dist/saynomore.tgz
+# On macOS with Xcode tools and standalone Node from nodejs.org, after npm run build:
+bash desktop/build.sh
 ```
 
 Layout:
@@ -122,6 +213,7 @@ packages/core     parsing, detection, cancel kit, AI prompts (pure TypeScript, n
 packages/server   Fastify API + SQLite + auth, serves the web UI
 packages/web      the app UI (vanilla TS + Vite); also builds the read-only demo
 packages/site     the landing page published to GitHub Pages
+desktop           native macOS WebKit wrapper for the same server and web build
 ```
 
 The GitHub Pages demo is the same web app built with `--mode demo`. It runs the real detection engine in your browser

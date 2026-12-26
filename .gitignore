@@ -1,6 +1,7 @@
 node_modules/
 dist/
 /data/
+/saynomore-backup/
 /packages/server/data/
 *.db
 *.db-*
