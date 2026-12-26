@@ -225,14 +225,16 @@ The existing `saynomore-site` Worker serves **only** the landing page and fake-d
 from `packages/site/dist`. [wrangler.jsonc](wrangler.jsonc) declares both existing custom domains.
 No DNS or GitHub Pages custom-domain changes are needed.
 
-1. In Cloudflare, open **Workers & Pages → saynomore-site → Settings → Builds**. Disconnect
-   `kranthi0003/meeteor` from **this Worker only**. Leave the separate `meeteor` Worker alone.
-2. Connect `kranthi0003/saynomore`. If it isn't listed, go to GitHub **Settings → Applications →
+1. In Cloudflare, open **Workers & Pages → saynomore-site → Settings → Builds**. If
+   `kranthi0003/meeteor` is still connected, disconnect it from **this Worker only**.
+   Leave the separate `meeteor` Worker alone.
+2. Confirm `kranthi0003/saynomore` is connected. If it isn't listed, go to GitHub **Settings → Applications →
    Installed GitHub Apps**, configure the Cloudflare GitHub App to allow access to `saynomore`,
    then refresh the repository picker.
-3. Select production branch `main`, use the repository root and Node.js 24 (`NODE_VERSION=24`
-   in build variables). Set **Build command** to `npm ci && SITE_BASE=/ npm run build:pages`
-   and **Deploy command** to `npx wrangler deploy`.
+3. Use production branch `main`, root `/`, watch paths `*` and the default dependency installation.
+   Leave **Build command** empty and set **Deploy command** to `npx wrangler deploy`.
+   Wrangler runs `SITE_BASE=/ npm run build:pages` before uploading assets. Setting the same
+   command in the dashboard would build twice.
 4. Save and trigger a production build of `main`. Check [the landing page](https://saynomore.app/),
    [demo](https://saynomore.app/demo/) and [downloads](https://saynomore.app/#install).
 
@@ -241,8 +243,8 @@ Both hosts serve the same files by default. Optionally, in the `saynomore.app` z
 under **Rules → Redirect Rules**: wildcard `https://www.saynomore.app/*` to
 `https://saynomore.app/${1}`, status `301`, **Preserve query string** enabled.
 
-To check locally without deploying, run `npm ci && SITE_BASE=/ npm run build:pages` followed by
-`npx wrangler deploy --dry-run`. Without `SITE_BASE`, `npm run build:pages` uses relative paths
+To check locally without deploying, run `npm ci && npx wrangler deploy --dry-run`.
+Without `SITE_BASE`, `npm run build:pages` uses relative paths
 for the existing [GitHub Pages site](https://kranthi0003.github.io/saynomore/).
 
 ## Contributing

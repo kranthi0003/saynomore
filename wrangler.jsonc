@@ -1,6 +1,9 @@
 {
   "name": "saynomore-site",
   "compatibility_date": "2026-01-01",
+  "build": {
+    "command": "SITE_BASE=/ npm run build:pages"
+  },
   "assets": {
     "directory": "./packages/site/dist"
   },
