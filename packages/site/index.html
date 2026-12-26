@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e0b1a" />
+    <title>Say No More · find and cancel subscription money leaks, privately</title>
+    <meta name="description" content="A private, self-hosted tool that reads your bank statements on your own server, finds forgotten subscriptions, price hikes, trials that turned paid and duplicates, and helps you cancel them." />
+    <meta property="og:title" content="Say No More · stop the subscription money leaks" />
+    <meta property="og:description" content="Self-hosted. Your statements never leave your server. Open source (MIT)." />
+    <meta property="og:image" content="./screenshot.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="logo" href="./"><span class="logo-hand" aria-hidden="true">✋</span>say no more.</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/kranthi0003/saynomore">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Open source · self-hosted · MIT</p>
+          <h1>Say no more to <span class="hl">subscription money leaks.</span></h1>
+          <p class="lede">
+            Drop in your bank and card statements. Say No More finds every recurring charge, flags the forgotten ones,
+            the sneaky price hikes, the trials that turned paid and the double bills, then hands you a cancel kit.
+            It runs on <strong>your own server</strong>, so your statements never go anywhere else.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="./demo/">Try the live demo →</a>
+            <a class="btn" href="#install">Self-host in 2 minutes</a>
+          </div>
+          <p class="small muted">The demo uses fake sample data and runs entirely in your browser. Nothing is uploaded.</p>
+        </div>
+        <figure class="shot">
+          <img src="./screenshot.png" alt="Say No More leak report showing a yearly savings headline, flagged subscriptions and a cancel plan" width="1360" height="900" />
+        </figure>
+      </section>
+
+      <section id="how" class="band">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><span class="step-n">1</span><h3>Import statements</h3><p>CSV exports from HDFC, ICICI, SBI, Axis, Kotak, Chase, Amex, Bank of America, Revolut and most other banks are auto-detected. PDF works too (beta). Add several months and accounts at once. Overlapping rows are de-duplicated.</p></li>
+          <li><span class="step-n">2</span><h3>Spot the leaks</h3><p>A deterministic engine (no AI needed) cleans up cryptic descriptors like <code>ME DC SI 4512XX NETFLIX COM</code> or <code>UPI/…/SPOTIFY</code>, groups recurring charges and works out weekly, monthly, quarterly or yearly billing.</p></li>
+          <li><span class="step-n">3</span><h3>Decide and cancel</h3><p>Mark each item Keep, Cancel or Downgrade and watch the yearly savings update. Each item comes with direct cancel links, step-by-step instructions, dark-pattern warnings and ready-to-send emails.</p></li>
+        </ol>
+      </section>
+
+      <section class="features">
+        <h2>What it catches</h2>
+        <div class="feature-grid">
+          <article><span>📈</span><h3>Price went up</h3><p>₹499 → ₹649 since June? You'll see when and by how much.</p></article>
+          <article><span>🪤</span><h3>Trial turned paid</h3><p>That ₹1 or $1 trial that quietly became a full plan.</p></article>
+          <article><span>👯</span><h3>Billed twice</h3><p>Two accounts, or the same service charging on two schedules.</p></article>
+          <article><span>🔁</span><h3>Overlaps</h3><p>Spotify and JioSaavn? Netflix, Hulu, Disney+ and Max? Pick one.</p></article>
+          <article><span>⏰</span><h3>Renewals coming</h3><p>Annual plans about to renew, with a calendar reminder a few days before.</p></article>
+          <article><span>💧</span><h3>Quiet drips</h3><p>Small charges running for months that are easy to forget.</p></article>
+          <article><span>❓</span><h3>Who is this?</h3><p>Recurring charges from unknown merchants. Rename them, or ask your local AI.</p></article>
+          <article><span>🧾</span><h3>Bills kept separate</h3><p>Rent, EMIs, SIPs and utilities are listed apart so they don't pollute your leak total.</p></article>
+        </div>
+      </section>
+
+      <section class="band kit">
+        <div>
+          <h2>A real cancel kit, not just a list</h2>
+          <ul class="ticks">
+            <li>Direct cancel URLs and steps for 65+ services (Netflix, Prime, YouTube, Hotstar, Spotify, Apple, Google One, Adobe, Microsoft 365, ChatGPT, gyms, news and more), community-maintained.</li>
+            <li>Warnings about dark patterns, like Adobe's early termination fee or Audible credits you lose.</li>
+            <li>Cancellation, refund and bank-dispute emails filled in with your real dates and amounts.</li>
+            <li>A reminder to revoke UPI AutoPay and card e-mandates in India, which cancelling in the app often doesn't do.</li>
+            <li><code>.ics</code> reminders before trials end or annual plans renew, plus CSV, Markdown and checklist exports.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="privacy" class="privacy">
+        <h2>Your statements are nobody's business</h2>
+        <div class="privacy-grid">
+          <article><h3>🏠 Self-hosted</h3><p>Runs as one Docker container on your laptop, NAS, home server or VPS. The data lives in a single SQLite file you control.</p></article>
+          <article><h3>🙅 No cloud, no telemetry</h3><p>No accounts, no analytics, no tracking. The server makes no outbound calls unless you switch on a cloud AI provider.</p></article>
+          <article><h3>🤖 AI is optional and local</h3><p>Detection works without any AI. If you want help naming cryptic merchants or polishing emails, use Ollama on your own hardware. Every AI request shows exactly what will be sent before it goes.</p></article>
+          <article><h3>🔐 Locked down</h3><p>Password login (scrypt), secure cookies, CSRF protection, a strict Content Security Policy, and raw files are never stored. One click deletes everything.</p></article>
+        </div>
+      </section>
+
+      <section id="install" class="band install">
+        <h2>Install</h2>
+        <p>You need Docker. Then:</p>
+        <div class="code">
+          <pre id="install-cmd">git clone https://github.com/kranthi0003/saynomore
+cd saynomore
+docker compose up -d
+# open http://localhost:8080 and set your password</pre>
+          <button class="btn btn-small" data-copy="install-cmd">Copy</button>
+        </div>
+        <p>Want local AI too?</p>
+        <div class="code">
+          <pre id="install-ai">docker compose --profile ai up -d
+docker compose exec ollama ollama pull llama3.1:8b
+# then Settings → Optional AI → Ollama</pre>
+          <button class="btn btn-small" data-copy="install-ai">Copy</button>
+        </div>
+        <p class="muted small">Exposing it beyond your machine? Put it behind HTTPS (Caddy, Traefik, Tailscale) and set <code>COOKIE_SECURE=true</code>. See the <a href="https://github.com/kranthi0003/saynomore#readme">README</a> for every option.</p>
+      </section>
+
+      <section class="faq">
+        <h2>FAQ</h2>
+        <details><summary>Why not just a website where I upload my statement?</summary><p>Because a bank statement shows where you live, shop, bank and spend. That data shouldn't sit on someone else's server. Say No More is built so the only copy stays with you.</p></details>
+        <details><summary>Does it cancel things for me?</summary><p>No. It never logs into your accounts. It tells you exactly where and how to cancel, writes the emails, and keeps a checklist so you can tick things off.</p></details>
+        <details><summary>My bank's CSV isn't detected.</summary><p>You'll get a quick column-mapping screen with a live preview. Better yet, add your bank's format as a preset. It's a small data change, and CONTRIBUTING.md shows how.</p></details>
+        <details><summary>A service is missing from the cancel database.</summary><p>The database is a plain JSON file. Add an entry with the cancel URL and steps and open a pull request.</p></details>
+        <details><summary>Is this financial advice?</summary><p>No. It's a calculator with good opinions about subscriptions. Always check charges against your own records.</p></details>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>✋ Say No More · MIT licensed · built for people tired of paying for things they forgot about.</span>
+      <a href="https://github.com/kranthi0003/saynomore">github.com/kranthi0003/saynomore</a>
+    </footer>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+DETAILED STATEMENT
+Transactions List - DEMO USER - INR - Savings Account
+Account Number,XXXXXXXX1234
+
+S No.,Value Date,Transaction Date,Cheque Number,Transaction Remarks,Withdrawal Amount (INR ),Deposit Amount (INR ),Balance (INR )
+1,05/01/2025,05/01/2025,-,UPI/500112233445/NETFLIX/netflixupi@hdfc/Payment,"649.00",0.00,"1,23,456.78"
+2,13/01/2025,13/01/2025,-,NEFT-ACME CORP SALARY,0.00,"1,45,000.00","2,68,456.78"
+3,05/02/2025,05/02/2025,-,UPI/500112233446/NETFLIX/netflixupi@hdfc/Payment,"649.00",0.00,"2,67,807.78"
+4,05/03/2025,05/03/2025,-,UPI/500112233447/NETFLIX/netflixupi@hdfc/Payment,"649.00",0.00,"2,67,158.78"
+,,,,Total,"1,947.00","1,45,000.00",

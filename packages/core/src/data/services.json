@@ -1,0 +1,1247 @@
+{
+  "$comment": "Community-editable cancel database. See CONTRIBUTING.md before editing. Aliases are case-insensitive regular expressions matched against cleaned statement descriptors, first match wins, so put specific services before generic ones.",
+  "services": [
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "emoji": "🎬",
+      "category": "video",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "NETFLIX"
+      ],
+      "cancelUrl": "https://www.netflix.com/cancelplan",
+      "steps": [
+        "Sign in on the web and open Account.",
+        "Choose Cancel Membership and confirm with Finish Cancellation.",
+        "You keep access until the end of the current billing period."
+      ],
+      "refundNote": "Netflix generally does not refund partial months."
+    },
+    {
+      "id": "prime",
+      "name": "Amazon Prime",
+      "emoji": "📦",
+      "category": "shopping",
+      "region": [
+        "global",
+        "IN",
+        "US"
+      ],
+      "aliases": [
+        "AMAZON ?PRIME",
+        "AMZN ?PRIME",
+        "PRIME ?VIDEO",
+        "PRIMEVIDEO",
+        "AMAZONPRIME"
+      ],
+      "cancelUrl": "https://www.amazon.com/mc",
+      "steps": [
+        "Open Your Account, then Prime Membership (on amazon.in: Your Account, then Prime).",
+        "Choose Manage membership, then End membership.",
+        "Amazon shows several \"are you sure\" screens. Keep clicking the end or cancel option until you see a confirmation."
+      ],
+      "darkPatterns": [
+        "Several confirmation screens with retention offers before the final cancel button."
+      ],
+      "refundNote": "If you have not used Prime benefits since the last charge, Amazon may offer a full refund when you end the membership."
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube Premium",
+      "emoji": "▶️",
+      "category": "video",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "YOUTUBE ?PREMIUM",
+        "YOUTUBEPREMIUM",
+        "GOOGLE ?\\*?YOUTUBE",
+        "YOUTUBE ?MUSIC"
+      ],
+      "cancelUrl": "https://www.youtube.com/paid_memberships",
+      "steps": [
+        "Open youtube.com/paid_memberships while signed in.",
+        "Choose Manage membership, then Deactivate, then Continue to cancel.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ],
+      "darkPatterns": [
+        "Offers a pause instead of a cancel. Pausing still keeps the subscription."
+      ]
+    },
+    {
+      "id": "disneyplus",
+      "name": "Disney+",
+      "emoji": "🏰",
+      "category": "video",
+      "region": [
+        "US",
+        "global"
+      ],
+      "aliases": [
+        "DISNEY ?PLUS",
+        "DISNEYPLUS",
+        "DISNEY\\+"
+      ],
+      "cancelUrl": "https://www.disneyplus.com/account/subscription",
+      "steps": [
+        "Sign in on the web, open Account, then Subscription.",
+        "Choose Cancel Subscription and confirm.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "jiohotstar",
+      "name": "JioHotstar (Disney+ Hotstar)",
+      "emoji": "⭐",
+      "category": "video",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "HOTSTAR",
+        "JIO ?HOTSTAR",
+        "JIOCINEMA",
+        "NOVI DIGITAL"
+      ],
+      "cancelUrl": "https://www.hotstar.com/in/mypage",
+      "steps": [
+        "Sign in on the web or app and open My Space.",
+        "Open Subscription and plan details, then turn off auto-renew or cancel.",
+        "If you pay by UPI AutoPay, also revoke the mandate in your UPI app (see the UPI note below)."
+      ],
+      "darkPatterns": [
+        "Auto-renew is often set up as a UPI AutoPay mandate that keeps charging until revoked in your UPI app."
+      ]
+    },
+    {
+      "id": "sonyliv",
+      "name": "SonyLIV",
+      "emoji": "📺",
+      "category": "video",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "SONY ?LIV",
+        "CULVER MAX"
+      ],
+      "cancelUrl": "https://www.sonyliv.com/myaccount",
+      "steps": [
+        "Sign in and open My Account.",
+        "Open Subscription details and turn off auto-renew.",
+        "If billed via UPI AutoPay or a card mandate, revoke it in your UPI or banking app too."
+      ]
+    },
+    {
+      "id": "zee5",
+      "name": "ZEE5",
+      "emoji": "🟣",
+      "category": "video",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "ZEE5",
+        "ZEE ?ENTERTAINMENT"
+      ],
+      "cancelUrl": "https://www.zee5.com/myaccount/subscription",
+      "steps": [
+        "Sign in and open My Account, then My Subscription.",
+        "Turn off auto-renewal.",
+        "Revoke any UPI AutoPay mandate in your UPI app."
+      ]
+    },
+    {
+      "id": "hulu",
+      "name": "Hulu",
+      "emoji": "🟩",
+      "category": "video",
+      "region": [
+        "US"
+      ],
+      "aliases": [
+        "HULU"
+      ],
+      "cancelUrl": "https://secure.hulu.com/account",
+      "steps": [
+        "Sign in on the web and open Account.",
+        "Choose Cancel under Your Subscription.",
+        "Hulu offers a pause option. Skip it if you want to stop paying."
+      ],
+      "darkPatterns": [
+        "Pushes a pause option before cancellation."
+      ]
+    },
+    {
+      "id": "max",
+      "name": "Max (HBO Max)",
+      "emoji": "💜",
+      "category": "video",
+      "region": [
+        "US"
+      ],
+      "aliases": [
+        "HBO ?MAX",
+        "MAX\\.COM",
+        "\\bMAX STREAMING"
+      ],
+      "cancelUrl": "https://auth.max.com/subscription",
+      "steps": [
+        "Sign in on the web, open Settings, then Subscription.",
+        "Choose Manage Subscription, then Cancel Your Subscription.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "paramount",
+      "name": "Paramount+",
+      "emoji": "⛰️",
+      "category": "video",
+      "region": [
+        "US"
+      ],
+      "aliases": [
+        "PARAMOUNT"
+      ],
+      "cancelUrl": "https://www.paramountplus.com/account/",
+      "steps": [
+        "Sign in on the web and open Account.",
+        "Choose Cancel Subscription.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "peacock",
+      "name": "Peacock",
+      "emoji": "🦚",
+      "category": "video",
+      "region": [
+        "US"
+      ],
+      "aliases": [
+        "PEACOCK"
+      ],
+      "cancelUrl": "https://www.peacocktv.com/account/plans",
+      "steps": [
+        "Sign in on the web and open Account, then Plans and Payment.",
+        "Choose Change Plan, then Cancel Plan."
+      ]
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "emoji": "🍥",
+      "category": "video",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "CRUNCHYROLL"
+      ],
+      "cancelUrl": "https://www.crunchyroll.com/account/membership",
+      "steps": [
+        "Sign in on the web and open Account, then Premium Membership.",
+        "Choose Cancel Membership."
+      ]
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "emoji": "🎧",
+      "category": "music",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "SPOTIFY"
+      ],
+      "cancelUrl": "https://www.spotify.com/account/subscription/",
+      "steps": [
+        "Sign in at spotify.com/account.",
+        "Open Manage your plan, choose Change plan, then scroll to Cancel Premium.",
+        "You drop to the free tier at the end of the billing period."
+      ]
+    },
+    {
+      "id": "jiosaavn",
+      "name": "JioSaavn Pro",
+      "emoji": "🎵",
+      "category": "music",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "JIO ?SAAVN",
+        "\\bSAAVN"
+      ],
+      "cancelUrl": "https://www.jiosaavn.com/",
+      "steps": [
+        "Open the app and go to your Profile, then Pro or Subscription.",
+        "Turn off auto-renew.",
+        "Revoke any UPI AutoPay mandate in your UPI app."
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple (App Store, iCloud+, Apple Music, Apple TV+, Apple One)",
+      "emoji": "🍎",
+      "category": "apps",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "APPLE\\.COM ?/? ?BILL",
+        "APPLE SERVICES",
+        "ITUNES",
+        "APPLE\\.COM"
+      ],
+      "cancelUrl": "https://support.apple.com/en-us/118428",
+      "steps": [
+        "On iPhone: Settings, tap your name, then Subscriptions.",
+        "Pick the subscription and tap Cancel Subscription.",
+        "The statement line \"APPLE.COM/BILL\" can cover several subscriptions. Check the list to see which ones you pay for."
+      ],
+      "refundNote": "You can request a refund for some purchases at reportaproblem.apple.com."
+    },
+    {
+      "id": "google-one",
+      "name": "Google One",
+      "emoji": "☁️",
+      "category": "cloud-storage",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "GOOGLE ?\\*? ?(GOOGLE )?ONE",
+        "GOOGLE STORAGE"
+      ],
+      "cancelUrl": "https://one.google.com/settings",
+      "steps": [
+        "Open one.google.com/settings.",
+        "Choose Cancel membership.",
+        "Make sure your files fit in the free 15 GB first, or uploads and Gmail can stop."
+      ],
+      "darkPatterns": [
+        "Storage over the free limit can block new email after cancelling."
+      ]
+    },
+    {
+      "id": "google-play",
+      "name": "Google Play subscriptions",
+      "emoji": "🟢",
+      "category": "apps",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "GOOGLE ?\\*? ?PLAY",
+        "GOOGLE ?\\*"
+      ],
+      "cancelUrl": "https://play.google.com/store/account/subscriptions",
+      "steps": [
+        "Open play.google.com/store/account/subscriptions.",
+        "Pick the subscription and choose Cancel subscription.",
+        "The statement line \"GOOGLE *<app>\" usually names the app that bills through Play."
+      ]
+    },
+    {
+      "id": "microsoft365",
+      "name": "Microsoft 365",
+      "emoji": "🟦",
+      "category": "software",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "MICROSOFT ?\\*? ?(365|OFFICE)",
+        "MSFT ?\\*? ?(365|OFFICE)"
+      ],
+      "cancelUrl": "https://account.microsoft.com/services",
+      "steps": [
+        "Sign in at account.microsoft.com/services.",
+        "Find Microsoft 365, choose Manage, then Cancel subscription or turn off recurring billing."
+      ],
+      "refundNote": "Microsoft may offer a prorated refund if you cancel within 30 days of an annual renewal."
+    },
+    {
+      "id": "xbox",
+      "name": "Xbox Game Pass",
+      "emoji": "🎮",
+      "category": "gaming",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "XBOX",
+        "GAME ?PASS"
+      ],
+      "cancelUrl": "https://account.microsoft.com/services",
+      "steps": [
+        "Sign in at account.microsoft.com/services.",
+        "Find Game Pass, choose Manage, then Cancel subscription."
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft (other subscription)",
+      "emoji": "🪟",
+      "category": "software",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "MICROSOFT",
+        "\\bMSFT"
+      ],
+      "cancelUrl": "https://account.microsoft.com/services",
+      "steps": [
+        "Sign in at account.microsoft.com/services to see everything you pay for.",
+        "Choose Manage on each item, then Cancel subscription."
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT Plus / Pro",
+      "emoji": "🤖",
+      "category": "ai",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "OPENAI",
+        "CHATGPT"
+      ],
+      "cancelUrl": "https://help.openai.com/en/articles/7232927-how-do-i-cancel-my-chatgpt-plus-subscription",
+      "steps": [
+        "Open chatgpt.com, click your profile, then Settings.",
+        "Open Subscription (or Account), choose Manage, then Cancel subscription.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude Pro / Max",
+      "emoji": "🧠",
+      "category": "ai",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "ANTHROPIC",
+        "CLAUDE\\.AI",
+        "CLAUDE ?AI"
+      ],
+      "cancelUrl": "https://claude.ai/settings/billing",
+      "steps": [
+        "Open claude.ai/settings/billing.",
+        "Choose Cancel plan.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity Pro",
+      "emoji": "🔎",
+      "category": "ai",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "PERPLEXITY"
+      ],
+      "cancelUrl": "https://www.perplexity.ai/settings/account",
+      "steps": [
+        "Open Settings, then Account.",
+        "Choose Manage subscription, then cancel."
+      ]
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "emoji": "🎨",
+      "category": "ai",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "MIDJOURNEY"
+      ],
+      "cancelUrl": "https://www.midjourney.com/account",
+      "steps": [
+        "Open midjourney.com/account.",
+        "Choose Manage subscription, then Cancel plan."
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "emoji": "⌨️",
+      "category": "ai",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "ANYSPHERE",
+        "CURSOR\\.(SH|COM)",
+        "CURSOR,? AI"
+      ],
+      "cancelUrl": "https://cursor.com/settings",
+      "steps": [
+        "Open cursor.com/settings while signed in.",
+        "Choose Manage subscription, then cancel in the billing portal."
+      ]
+    },
+    {
+      "id": "github",
+      "name": "GitHub (Copilot, Pro, sponsors)",
+      "emoji": "🐙",
+      "category": "software",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "GITHUB"
+      ],
+      "cancelUrl": "https://github.com/settings/billing",
+      "steps": [
+        "Open github.com/settings/billing.",
+        "Under Subscriptions, cancel or downgrade Copilot, Pro or other plans."
+      ]
+    },
+    {
+      "id": "adobe",
+      "name": "Adobe Creative Cloud",
+      "emoji": "🅰️",
+      "category": "software",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "ADOBE"
+      ],
+      "cancelUrl": "https://account.adobe.com/plans",
+      "steps": [
+        "Sign in at account.adobe.com/plans.",
+        "Choose Manage plan, then Cancel your plan, and follow the steps.",
+        "Check the early termination fee before you confirm."
+      ],
+      "darkPatterns": [
+        "The popular \"annual, billed monthly\" plan charges an early termination fee if you cancel mid-year.",
+        "Several retention offers before the final cancel button."
+      ],
+      "refundNote": "Adobe gives a full refund if you cancel within 14 days of the first purchase or an annual renewal."
+    },
+    {
+      "id": "canva",
+      "name": "Canva Pro",
+      "emoji": "🖌️",
+      "category": "software",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "CANVA"
+      ],
+      "cancelUrl": "https://www.canva.com/settings/billing-and-teams",
+      "steps": [
+        "Open Settings, then Billing and plans.",
+        "Choose the plan, then Cancel subscription."
+      ]
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "emoji": "📓",
+      "category": "productivity",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "NOTION"
+      ],
+      "cancelUrl": "https://www.notion.so/",
+      "steps": [
+        "Open Settings, then Billing in your workspace.",
+        "Change plan to Free."
+      ]
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "emoji": "📁",
+      "category": "cloud-storage",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "DROPBOX"
+      ],
+      "cancelUrl": "https://www.dropbox.com/account/plan",
+      "steps": [
+        "Open dropbox.com/account/plan.",
+        "Choose Cancel plan.",
+        "Make sure your files fit in the free 2 GB first, or syncing stops."
+      ]
+    },
+    {
+      "id": "grammarly",
+      "name": "Grammarly Premium",
+      "emoji": "✍️",
+      "category": "productivity",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "GRAMMARLY"
+      ],
+      "cancelUrl": "https://account.grammarly.com/subscription",
+      "steps": [
+        "Open account.grammarly.com/subscription.",
+        "Choose Cancel Subscription."
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "emoji": "📹",
+      "category": "productivity",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "ZOOM\\.US",
+        "ZOOM VIDEO",
+        "\\bZOOM\\.COM"
+      ],
+      "cancelUrl": "https://zoom.us/billing",
+      "steps": [
+        "Sign in at zoom.us and open Plans and Billing.",
+        "Choose Cancel Subscription."
+      ]
+    },
+    {
+      "id": "1password",
+      "name": "1Password",
+      "emoji": "🔐",
+      "category": "productivity",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "1PASSWORD",
+        "AGILEBITS"
+      ],
+      "cancelUrl": "https://my.1password.com/",
+      "steps": [
+        "Sign in and open Billing.",
+        "Choose Cancel subscription. Export your vault first if you are leaving."
+      ]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn Premium",
+      "emoji": "💼",
+      "category": "education",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "LINKEDIN"
+      ],
+      "cancelUrl": "https://www.linkedin.com/premium/manage/",
+      "steps": [
+        "Open linkedin.com/premium/manage.",
+        "Choose Cancel subscription.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "emoji": "🛡️",
+      "category": "vpn",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "NORD ?VPN",
+        "NORD ?SEC",
+        "NORDACCOUNT"
+      ],
+      "cancelUrl": "https://my.nordaccount.com/billing/my-subscriptions/",
+      "steps": [
+        "Sign in to Nord Account, then Billing, then Subscriptions.",
+        "Turn off auto-renewal."
+      ],
+      "darkPatterns": [
+        "Auto-renewal can be at a much higher price than the intro deal."
+      ],
+      "refundNote": "NordVPN advertises a 30-day money-back guarantee."
+    },
+    {
+      "id": "expressvpn",
+      "name": "ExpressVPN",
+      "emoji": "🚀",
+      "category": "vpn",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "EXPRESS ?VPN"
+      ],
+      "cancelUrl": "https://www.expressvpn.com/subscriptions",
+      "steps": [
+        "Sign in and open Subscription.",
+        "Turn off automatic renewal."
+      ],
+      "refundNote": "ExpressVPN advertises a 30-day money-back guarantee."
+    },
+    {
+      "id": "surfshark",
+      "name": "Surfshark",
+      "emoji": "🦈",
+      "category": "vpn",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "SURFSHARK"
+      ],
+      "cancelUrl": "https://my.surfshark.com/account/subscription",
+      "steps": [
+        "Sign in and open Subscription.",
+        "Cancel automatic renewal."
+      ],
+      "refundNote": "Surfshark advertises a 30-day money-back guarantee."
+    },
+    {
+      "id": "audible",
+      "name": "Audible",
+      "emoji": "🎙️",
+      "category": "audiobooks",
+      "region": [
+        "global",
+        "IN",
+        "US"
+      ],
+      "aliases": [
+        "AUDIBLE"
+      ],
+      "cancelUrl": "https://www.audible.com/account/overview",
+      "steps": [
+        "Sign in on the Audible website (not the app) and open Account Details.",
+        "Choose Cancel membership.",
+        "Spend unused credits first. They are usually lost when you cancel."
+      ],
+      "darkPatterns": [
+        "Unused credits are lost on cancellation.",
+        "Retention offers before the final cancel button."
+      ]
+    },
+    {
+      "id": "kindle-unlimited",
+      "name": "Kindle Unlimited",
+      "emoji": "📚",
+      "category": "audiobooks",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "KINDLE ?UNL(IMITED|TD)?",
+        "KINDLE SVCS"
+      ],
+      "cancelUrl": "https://www.amazon.com/kindle-dbs/ku/ku-central",
+      "steps": [
+        "Open Kindle Unlimited in your Amazon account (Memberships and Subscriptions).",
+        "Choose Cancel Kindle Unlimited membership."
+      ]
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo Super / Max",
+      "emoji": "🦉",
+      "category": "education",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "DUOLINGO"
+      ],
+      "cancelUrl": "https://www.duolingo.com/settings/super",
+      "steps": [
+        "Open Settings, then Duolingo Super (or Max), on the web.",
+        "Choose Cancel subscription.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "coursera",
+      "name": "Coursera Plus",
+      "emoji": "🎓",
+      "category": "education",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "COURSERA"
+      ],
+      "cancelUrl": "https://www.coursera.org/my-purchases",
+      "steps": [
+        "Open My Purchases.",
+        "Choose Manage subscription, then Cancel."
+      ]
+    },
+    {
+      "id": "masterclass",
+      "name": "MasterClass",
+      "emoji": "🎤",
+      "category": "education",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "MASTERCLASS"
+      ],
+      "cancelUrl": "https://www.masterclass.com/account/edit",
+      "steps": [
+        "Open Account settings.",
+        "Turn off auto-renewal."
+      ]
+    },
+    {
+      "id": "nytimes",
+      "name": "The New York Times",
+      "emoji": "🗞️",
+      "category": "news",
+      "region": [
+        "US",
+        "global"
+      ],
+      "aliases": [
+        "NYTIMES",
+        "NY ?TIMES",
+        "NEW YORK TIMES"
+      ],
+      "cancelUrl": "https://myaccount.nytimes.com/seg/subscription",
+      "steps": [
+        "Sign in at myaccount.nytimes.com.",
+        "Open Subscription overview, then Cancel subscription.",
+        "Watch for a discounted retention offer. Decline it if you want to stop paying."
+      ],
+      "darkPatterns": [
+        "Introductory price jumps a lot after the first year.",
+        "Retention offers during cancellation."
+      ]
+    },
+    {
+      "id": "wsj",
+      "name": "The Wall Street Journal",
+      "emoji": "📰",
+      "category": "news",
+      "region": [
+        "US",
+        "global"
+      ],
+      "aliases": [
+        "\\bWSJ",
+        "DOW ?JONES"
+      ],
+      "cancelUrl": "https://customercenter.wsj.com/",
+      "steps": [
+        "Sign in to the Customer Center.",
+        "Choose Cancel subscription, or use the chat or phone option if shown."
+      ],
+      "darkPatterns": [
+        "Cancellation may require chat or a phone call in some regions."
+      ]
+    },
+    {
+      "id": "thehindu",
+      "name": "The Hindu",
+      "emoji": "🗞️",
+      "category": "news",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "THE ?HINDU",
+        "THG PUBLISHING"
+      ],
+      "cancelUrl": "https://www.thehindu.com/myaccount/",
+      "steps": [
+        "Sign in and open My Account.",
+        "Open Subscriptions and turn off auto-renewal."
+      ]
+    },
+    {
+      "id": "etprime",
+      "name": "ET Prime",
+      "emoji": "📈",
+      "category": "news",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "ET ?PRIME"
+      ],
+      "cancelUrl": "https://economictimes.indiatimes.com/prime",
+      "steps": [
+        "Sign in and open your profile, then Manage subscription.",
+        "Turn off auto-renew and revoke any UPI AutoPay mandate."
+      ]
+    },
+    {
+      "id": "timesprime",
+      "name": "Times Prime",
+      "emoji": "👑",
+      "category": "shopping",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "TIMES ?PRIME"
+      ],
+      "cancelUrl": "https://www.timesprime.com/",
+      "steps": [
+        "Open the app or website and go to your profile.",
+        "Turn off auto-renewal and revoke any UPI or card mandate."
+      ]
+    },
+    {
+      "id": "medium",
+      "name": "Medium membership",
+      "emoji": "Ⓜ️",
+      "category": "news",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "MEDIUM\\.COM",
+        "\\bMEDIUM\\b"
+      ],
+      "cancelUrl": "https://medium.com/me/settings/membership",
+      "steps": [
+        "Open Settings, then Membership and payment.",
+        "Choose Cancel membership."
+      ]
+    },
+    {
+      "id": "patreon",
+      "name": "Patreon",
+      "emoji": "🧡",
+      "category": "creators",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "PATREON"
+      ],
+      "cancelUrl": "https://www.patreon.com/settings/memberships",
+      "steps": [
+        "Open Settings, then Memberships.",
+        "Choose Edit on each creator, then Cancel membership."
+      ]
+    },
+    {
+      "id": "substack",
+      "name": "Substack",
+      "emoji": "✉️",
+      "category": "news",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "SUBSTACK"
+      ],
+      "cancelUrl": "https://substack.com/settings",
+      "steps": [
+        "Open substack.com/settings.",
+        "Under Subscriptions, choose Manage on each paid newsletter, then cancel."
+      ]
+    },
+    {
+      "id": "cultfit",
+      "name": "cult.fit",
+      "emoji": "💪",
+      "category": "fitness",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "CULT ?\\.? ?FIT",
+        "CUREFIT"
+      ],
+      "cancelUrl": "https://www.cult.fit/",
+      "steps": [
+        "Open the cult app and go to your Profile, then Memberships.",
+        "Pause or cancel the pack. Contact support in the app if no option is shown.",
+        "Revoke any UPI AutoPay or card mandate."
+      ]
+    },
+    {
+      "id": "planetfitness",
+      "name": "Planet Fitness",
+      "emoji": "🏋️",
+      "category": "fitness",
+      "region": [
+        "US"
+      ],
+      "aliases": [
+        "PLANET ?FITNESS",
+        "PF CLUB"
+      ],
+      "cancelUrl": "https://www.planetfitness.com/",
+      "steps": [
+        "Check your home club's cancellation rules. Many clubs require you to cancel in person or by mail.",
+        "Ask for written confirmation.",
+        "Watch for the annual fee charged once a year."
+      ],
+      "darkPatterns": [
+        "Cancellation may require visiting the club or sending a letter.",
+        "A separate annual fee is charged on top of the monthly dues."
+      ]
+    },
+    {
+      "id": "peloton",
+      "name": "Peloton App / All-Access",
+      "emoji": "🚴",
+      "category": "fitness",
+      "region": [
+        "US",
+        "global"
+      ],
+      "aliases": [
+        "PELOTON"
+      ],
+      "cancelUrl": "https://members.onepeloton.com/preferences/subscriptions",
+      "steps": [
+        "Open Preferences, then Subscriptions on the web.",
+        "Choose the membership, then Cancel."
+      ]
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "emoji": "🏃",
+      "category": "fitness",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "STRAVA"
+      ],
+      "cancelUrl": "https://www.strava.com/account",
+      "steps": [
+        "Open My Account on the web.",
+        "Choose Cancel Subscription.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "headspace",
+      "name": "Headspace",
+      "emoji": "🧘",
+      "category": "wellness",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "HEADSPACE"
+      ],
+      "cancelUrl": "https://www.headspace.com/subscriptions",
+      "steps": [
+        "Sign in on the web, open Account, then Subscription.",
+        "Choose Cancel subscription.",
+        "If you subscribed through the Apple App Store or Google Play, cancel it there instead (see the Apple or Google Play entries)."
+      ]
+    },
+    {
+      "id": "calm",
+      "name": "Calm",
+      "emoji": "🌊",
+      "category": "wellness",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "CALM\\.COM",
+        "\\bCALM\\b"
+      ],
+      "cancelUrl": "https://www.calm.com/",
+      "steps": [
+        "Calm subscriptions are usually billed through Apple or Google. Cancel there if so.",
+        "For web purchases, open Profile, then Manage Subscription."
+      ]
+    },
+    {
+      "id": "swiggyone",
+      "name": "Swiggy One",
+      "emoji": "🧡",
+      "category": "delivery",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "SWIGGY ?ONE"
+      ],
+      "cancelUrl": "https://www.swiggy.com/",
+      "steps": [
+        "Open the Swiggy app and go to Swiggy One in your account.",
+        "Turn off auto-renew if it is shown.",
+        "Revoke any UPI AutoPay mandate in your UPI app."
+      ]
+    },
+    {
+      "id": "zomatogold",
+      "name": "Zomato Gold",
+      "emoji": "🥇",
+      "category": "delivery",
+      "region": [
+        "IN"
+      ],
+      "aliases": [
+        "ZOMATO ?GOLD"
+      ],
+      "cancelUrl": "https://www.zomato.com/",
+      "steps": [
+        "Open the Zomato app and go to Gold in your profile.",
+        "Turn off auto-renew if it is shown.",
+        "Revoke any UPI AutoPay mandate in your UPI app."
+      ]
+    },
+    {
+      "id": "uberone",
+      "name": "Uber One",
+      "emoji": "🚗",
+      "category": "delivery",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "UBER ?ONE"
+      ],
+      "cancelUrl": "https://www.uber.com/",
+      "steps": [
+        "Open the Uber app, tap Account, then Uber One.",
+        "Choose Manage membership, then End membership."
+      ]
+    },
+    {
+      "id": "dashpass",
+      "name": "DoorDash DashPass",
+      "emoji": "🥡",
+      "category": "delivery",
+      "region": [
+        "US"
+      ],
+      "aliases": [
+        "DASHPASS",
+        "DOORDASH ?DASH"
+      ],
+      "cancelUrl": "https://www.doordash.com/",
+      "steps": [
+        "Open the DoorDash app, then Account, then DashPass.",
+        "Choose End subscription."
+      ]
+    },
+    {
+      "id": "walmartplus",
+      "name": "Walmart+",
+      "emoji": "🛒",
+      "category": "shopping",
+      "region": [
+        "US"
+      ],
+      "aliases": [
+        "WALMART ?\\+",
+        "WALMART ?PLUS",
+        "WMT ?PLUS"
+      ],
+      "cancelUrl": "https://www.walmart.com/plus/account",
+      "steps": [
+        "Open Walmart+ in your account.",
+        "Choose Manage membership, then Cancel membership."
+      ]
+    },
+    {
+      "id": "tinder",
+      "name": "Tinder",
+      "emoji": "🔥",
+      "category": "dating",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "TINDER"
+      ],
+      "cancelUrl": "https://help.tinder.com/",
+      "steps": [
+        "Tinder is usually billed through Apple or Google. Cancel it there.",
+        "Deleting the app does not cancel the subscription."
+      ],
+      "darkPatterns": [
+        "Deleting the app or your account does not stop app store billing."
+      ]
+    },
+    {
+      "id": "bumble",
+      "name": "Bumble",
+      "emoji": "🐝",
+      "category": "dating",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "BUMBLE"
+      ],
+      "cancelUrl": "https://bumble.com/",
+      "steps": [
+        "Bumble is usually billed through Apple or Google. Cancel it there.",
+        "Deleting the app does not cancel the subscription."
+      ],
+      "darkPatterns": [
+        "Deleting the app does not stop app store billing."
+      ]
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation Plus",
+      "emoji": "🕹️",
+      "category": "gaming",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "PLAYSTATION",
+        "SONY ?INTERACTIVE",
+        "\\bPSN"
+      ],
+      "cancelUrl": "https://www.playstation.com/en-us/support/subscriptions/cancel-playstation-plus/",
+      "steps": [
+        "Sign in to your account on the web, open Subscriptions Management.",
+        "Turn off auto-renew for PlayStation Plus."
+      ]
+    },
+    {
+      "id": "nintendo",
+      "name": "Nintendo Switch Online",
+      "emoji": "🍄",
+      "category": "gaming",
+      "region": [
+        "global"
+      ],
+      "aliases": [
+        "NINTENDO"
+      ],
+      "cancelUrl": "https://accounts.nintendo.com/",
+      "steps": [
+        "Open your Nintendo Account, then Shop menu.",
+        "Turn off automatic renewal for Nintendo Switch Online."
+      ]
+    }
+  ]
+}
