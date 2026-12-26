@@ -59,7 +59,11 @@ function shell(): void {
     'nav',
     { class: 'nav', 'aria-label': 'Main' },
     api instanceof DemoApi
-      ? [sampleMenu(api), h('a', { class: 'demo-cta', href: '../#install' }, 'Self-host →')]
+      ? [
+          sampleMenu(api),
+          h('a', { href: '../docs/' }, 'Docs'),
+          h('a', { class: 'demo-cta', href: '../#install' }, 'Self-host →'),
+        ]
       : [
           ...Object.entries(ROUTES).map(([hash, r]) => h('a', { href: hash, class: 'nav-link', 'data-hash': hash }, r.title)),
           h('button', {

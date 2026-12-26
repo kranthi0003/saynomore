@@ -9,4 +9,5 @@ test-results/
 playwright-report/
 .env
 .wrangler/
+docs/.vitepress/cache/
 .DS_Store

@@ -1,0 +1,45 @@
+:root.dark {
+  --vp-font-family-base: 'DM Sans Variable', system-ui, sans-serif;
+  --vp-c-bg: #10100f;
+  --vp-c-bg-alt: #161615;
+  --vp-c-bg-elv: #201f1e;
+  --vp-c-bg-soft: #1c1b1b;
+  --vp-c-text-1: #f1efe9;
+  --vp-c-text-2: #bab7b1;
+  --vp-c-text-3: #98958f;
+  --vp-c-divider: #31302f;
+  --vp-c-brand-1: #d5c6f3;
+  --vp-c-brand-2: #e8dcff;
+  --vp-c-brand-3: #9777c8;
+  --vp-c-brand-soft: #c6b9e31a;
+  --vp-code-block-bg: #191918;
+}
+.vp-doc h1, .vp-doc h2, .VPNavBarTitle .title {
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+.VPNavBarTitle .title::before {
+  content: '';
+  background: url('../../../packages/site/public/favicon.svg') center/contain no-repeat;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+}
+.vp-doc .guide-cover {
+  background: linear-gradient(90deg, #191722da, transparent), url('../../../packages/web/src/twilight.svg') center/cover;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  margin: 24px 0;
+  padding: 28px;
+}
+.guide-cover strong { display: block; font-size: 22px; letter-spacing: -0.03em; }
+.vp-doc .guide-cover a {
+  display: inline-block;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
+  text-decoration: none;
+  border-radius: 24px;
+  margin-top: 16px;
+  padding: 7px 18px;
+}
+.vp-doc .guide-cover a:hover { background: var(--vp-c-brand-2); }

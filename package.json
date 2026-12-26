@@ -19,7 +19,9 @@
     "dev": "npm run dev -w @saynomore/server & npm run dev -w @saynomore/web",
     "build": "npm run build -w @saynomore/web && npm run build -w @saynomore/server",
     "pack:cli": "npm run build && node scripts/pack-cli.mjs",
-    "build:pages": "npm run build -w @saynomore/site && npm run build:demo -w @saynomore/web",
+    "build:pages": "npm run build -w @saynomore/site && npm run build:demo -w @saynomore/web && npm run build:docs",
+    "build:docs": "vitepress build docs",
+    "docs:dev": "vitepress dev docs",
     "samples": "tsx scripts/write-samples.ts",
     "start": "npm run start -w @saynomore/server",
     "test": "vitest run",
@@ -32,6 +34,7 @@
     "esbuild": "^0.28.2",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
+    "vitepress": "^1.6.4",
     "vitest": "^2.1.9"
   }
 }

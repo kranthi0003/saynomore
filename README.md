@@ -8,7 +8,7 @@ Say No More reads your bank and credit card statements, finds every recurring ch
 
 It is self-hosted. Your statements never leave the machine you run it on.
 
-**[saynomore.app](https://saynomore.app/)** · [Try the demo with sample data](https://saynomore.app/demo/) · [Download for Mac, Docker or CLI](https://saynomore.app/#install) · [Update an older clone](#updating-an-existing-clone)
+**[saynomore.app](https://saynomore.app/)** · [Docs](https://saynomore.app/docs/) · [Try the demo with sample data](https://saynomore.app/demo/) · [Download for Mac, Docker or CLI](https://saynomore.app/#install) · [Update an older clone](#updating-an-existing-clone)
 
 [![Your subscriptions: monthly estimate, charge history and subscriptions to review](https://saynomore.app/screenshot.png)](https://saynomore.app/demo/)
 
@@ -22,7 +22,7 @@ It is self-hosted. Your statements never leave the machine you run it on.
 | ✅ **Builds a plan** | Review one charge at a time. Choose Keep, Plan to cancel or Downgrade and see estimated annual savings. Bills (rent, EMIs, SIPs, utilities) are listed separately. |
 | ✉️ **Cancel kit** | Direct cancel link, step-by-step instructions, dark-pattern warnings, cancellation and refund-request emails, and a calendar reminder (.ics) before the next charge. |
 | 📤 **Exports** | Open **Report details and exports** for CSV, Markdown and a preview. |
-| 🤖 **Optional AI** | Identify cryptic merchants, write tailored emails and suggest cheaper alternatives. Uses local [Ollama](https://ollama.com) by default. You can bring your own OpenAI-compatible or Anthropic key, but you see exactly what is sent and approve it first. Only the details of that one subscription (merchant, amount, recent charge dates) are sent, never your statement. |
+| 🤖 **Optional AI** | Identify cryptic merchants, draft emails and compare alternatives. AI is off by default. Use [Ollama](https://ollama.com), an OpenAI-compatible provider or Anthropic. Review the [data included in each task](https://saynomore.app/docs/ai/) before sending. |
 
 ## Download / Self-host
 
@@ -185,7 +185,7 @@ Or use **Settings → Delete all data** to wipe it.
 - Statements are parsed in memory. Raw files are never written to disk; only the parsed transactions are stored in SQLite on your server.
 - No telemetry, analytics, CDNs or third-party requests. The web UI is served by the app with a strict Content-Security-Policy.
 - A single password protects the app (scrypt hashed, httpOnly SameSite=strict session cookie, CSRF header check, rate-limited login).
-- AI is off unless you configure it. With Ollama nothing leaves your server. With a cloud provider you get a preview of the exact payload (only the subscription in question: merchant, amounts, charge dates) and must approve each request. API keys are stored on your server and never sent back to the browser.
+- AI is off unless you configure it. The UI previews the destination and task details before sending. A request may include multiple merchant descriptors or an email template with profile details. API keys are stored on your server and never sent back to the browser.
 
 See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
@@ -198,7 +198,8 @@ npm install
 npm run dev            # API on :8080, web UI with hot reload on :5173
 npm test               # unit and server tests (vitest)
 npm run typecheck
-npm run e2e            # Playwright: builds the Pages site and tests the demo
+npm run docs:dev       # preview the Markdown docs with VitePress
+npm run e2e            # Playwright: builds the public site and tests the demo and docs
 APP_URL=http://127.0.0.1:8080 npx playwright test e2e/app.spec.ts   # full self-hosted flow (needs a fresh instance)
 npm run samples -- /tmp/samples   # write fake HDFC and Chase statements to try imports
 npm run pack:cli       # builds dist/saynomore.tgz
@@ -225,7 +226,10 @@ on generated fake statements and has no server at all.
 [Wrangler](wrangler.jsonc) runs `SITE_BASE=/ npm run build:pages` and publishes only the
 static files in `packages/site/dist`, not the statement-processing server.
 Use `npm ci && npx wrangler deploy --dry-run` to check the build locally.
-GitHub Pages remains a fallback using relative paths and the same canonical URLs.
+GitHub Pages remains a fallback using `SITE_BASE=/saynomore/` and the same canonical URLs.
+Both builds include the [documentation](https://saynomore.app/docs/), generated from `docs/`
+by VitePress with a local search index. See the [CLI](https://saynomore.app/docs/cli/)
+and [HTTP API](https://saynomore.app/docs/api/) references.
 
 ## Contributing
 

@@ -22,6 +22,13 @@ npm run dev        # API on :8080 + UI on :5173
 
 Node.js 22.13 or later is required.
 
+## Editing the documentation
+
+The [docs](https://saynomore.app/docs/) are Markdown in `docs/`. Use `npm run docs:dev` to preview
+changes and `npm run build:docs` to check links and generate the static search index. For a new
+page, add `docs/<slug>/index.md` and an entry in `docs/.vitepress/config.ts`. Use directory links
+like `../report/` so the same content works on the main site and the GitHub Pages fallback.
+
 ## Adding a service to the cancel database
 
 Each entry in `services.json` looks like this:

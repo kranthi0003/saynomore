@@ -40,9 +40,9 @@ details { border-bottom: var(--line); }
 details p { margin-bottom: 1.25rem; }
 summary { padding: 1rem 0; }
 .foot { margin-top: 0; }
-@media (max-width: 760px) {
-  .top { grid-template-columns: 1fr auto; }
-  .top nav { display: none; }
+@media (max-width: 800px) {
+  .top { grid-template-columns: 1fr auto auto; }
+  .top nav a:not(.docs-link) { display: none; }
   .steps, .split { grid-template-columns: 1fr; gap: 1.65rem; }
   .steps li { padding-left: 2rem; position: relative; }
   .steps li::before { position: absolute; top: 0.1rem; left: 0; }
@@ -52,4 +52,8 @@ summary { padding: 1rem 0; }
   .preview img { border-radius: 5px; }
   .code { flex-wrap: wrap; gap: 0.5rem; padding: 1rem; }
   .code pre { flex-basis: 100%; font-size: 0.8rem; }
+}
+@media (max-width: 370px) {
+  .top .btn { display: none; }
+  .top { grid-template-columns: 1fr auto; }
 }

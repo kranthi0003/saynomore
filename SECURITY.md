@@ -25,8 +25,8 @@ Include steps to reproduce and the version or commit you tested. You should get 
 - **Headers:** strict Content-Security-Policy (no third-party origins), `frame-ancestors 'none'`, no-referrer, HSTS when
   `COOKIE_SECURE=true`.
 - **Container:** runs as the unprivileged `node` user, with a read-only root filesystem and `no-new-privileges`.
-- **AI:** disabled unless configured. Cloud providers require an explicit preview and approval for every request, and
-  receive only the details of a single subscription. API keys are stored server-side and never returned to the browser.
+- **AI:** disabled unless configured. The UI asks before sending a [task-specific prompt](https://saynomore.app/docs/ai/).
+  Direct API clients must request a dry run for a preview. Keys are stored server-side and never returned to the browser.
 
 ## Supported versions
 
