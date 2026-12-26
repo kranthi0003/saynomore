@@ -171,7 +171,7 @@ main:has(> .report) { padding-top: clamp(1.3rem, 3.4vw, 2.6rem); }
 /* Setup and import */
 .auth { min-height: 100dvh; place-items: center; padding-block: 1.5rem; }
 .auth-card { width: min(100%, 430px); }
-.auth-card .logo { margin-bottom: 1.25rem; }
+.auth-card .brand { margin-bottom: 1.25rem; }
 .auth-card h1 { font-size: 1.7rem; }
 .empty { display: grid; justify-items: center; text-align: center; gap: 1.2rem; padding-block: 3.5rem; background: none; border: none; }
 .empty p { max-width: 47ch; }
@@ -237,4 +237,9 @@ main:has(> .report) { padding-top: clamp(1.3rem, 3.4vw, 2.6rem); }
   .modal-head, .modal-body { padding: 1rem; }
   .review-options .btn { font-size: 0.85rem; padding-inline: 0.55rem; }
   .kit .btn { white-space: normal; }
+}
+@media (max-width: 360px) {
+  .top.demo, .top.demo nav { gap: 0.45rem; font-size: 0.8125rem; }
+  .demo .logo { font-size: 1rem; }
+  .demo .select { font-size: 0.75rem; padding-inline: 0.2rem; }
 }

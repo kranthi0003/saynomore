@@ -1,4 +1,4 @@
-import { h, toast } from '../dom';
+import { brand, h, toast } from '../dom';
 import type { Api } from '../api';
 
 export function renderAuth(root: HTMLElement, api: Api, needsSetup: boolean, done: () => void): void {
@@ -27,7 +27,7 @@ export function renderAuth(root: HTMLElement, api: Api, needsSetup: boolean, don
             }
           },
         },
-        h('div', { class: 'logo' }, h('img', { src: './favicon.svg', alt: '' }), 'Say No More'),
+        brand(),
         h('h1', null, needsSetup ? 'Create a password' : 'Welcome back'),
         h('p', { class: 'muted' }, needsSetup ? 'Use at least 10 characters to protect your statements on this server.' : 'Sign in to review your subscriptions.'),
         h('label', { class: 'field', for: 'password' }, h('span', null, 'Password'), pw),

@@ -4,7 +4,7 @@ import './style.css';
 import { version } from '../../../package.json';
 import type { Report } from '@saynomore/core';
 import { AuthError, DemoApi, HttpApi, type Api, type Profile } from './api';
-import { h, toast } from './dom';
+import { brand, h, toast } from './dom';
 import { renderAuth } from './views/auth';
 import { renderReport } from './views/report';
 import { renderImport } from './views/import';
@@ -78,7 +78,7 @@ function shell(): void {
   main = h('main', { id: 'main', tabindex: '-1' });
   root.replaceChildren(
     h('header', { class: api.demo ? 'top demo' : 'top' },
-      h('a', { class: 'logo', href: '#/report', 'aria-label': 'Say No More home' }, h('img', { src: './favicon.svg', alt: '' }), 'Say No More'),
+      brand(true),
       nav,
     ),
     main,

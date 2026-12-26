@@ -16,10 +16,13 @@ test('self-hosted: set password, import a statement, decide and export', async (
     expect(await response.json()).toEqual({ ok: true, version });
   }
   await expect(page.getByRole('heading', { name: 'Create a password' })).toBeVisible();
+  const credit = page.getByRole('link', { name: 'kk', exact: true });
+  await expect(credit).toBeVisible();
   await page.fill('#password', 'a very good password');
   await page.fill('#password2', 'a very good password');
   await page.getByRole('button', { name: 'Create password' }).click();
   await expect(page.getByRole('heading', { name: 'No statements yet' })).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('link', { name: 'kk' })).toHaveAttribute('href', 'https://kranthikiran.com');
 
   await page.getByRole('button', { name: /Import statements/ }).click();
   await page.locator('#file-input').setInputFiles({ name: 'chase.csv', mimeType: 'text/csv', buffer: Buffer.from(sampleStatementUS()) });

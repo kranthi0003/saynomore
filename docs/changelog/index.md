@@ -6,6 +6,7 @@ The website follows `main`. Downloadable packages follow [GitHub Releases](https
 
 - [saynomore.app](https://saynomore.app/) is the primary address for the site, sample demo and documentation. GitHub Pages remains a fallback.
 - Added searchable guides, API and CLI references, and links from the landing page and demo.
+- Try the [sample savings calculator](https://saynomore.app/#examples) and [AI examples](https://saynomore.app/#ai) without uploading a statement or contacting a model.
 
 ## 0.2.0
 

@@ -18,6 +18,17 @@
   font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
+.VPNavBarTitle { position: relative; }
+.VPNavBarTitle .title { padding-bottom: 14px; }
+.VPNavBarTitle .credit {
+  position: absolute;
+  left: 30px;
+  top: calc(50% + 5px);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: var(--vp-c-text-2);
+}
+.VPNavBarTitle .credit a { color: var(--vp-c-brand-1); padding: 0 0.75rem 0.6rem 0; text-decoration: underline; text-underline-offset: 2px; }
 .VPNavBarTitle .title::before {
   content: '';
   background: url('../../../packages/site/public/favicon.svg') center/contain no-repeat;

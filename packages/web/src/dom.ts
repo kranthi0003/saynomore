@@ -23,6 +23,17 @@ export function append(el: Node, children: Child[]): void {
   }
 }
 
+export function brand(linkHome = false) {
+  const logo = [h('img', { src: './favicon.svg', alt: '' }), 'Say No More'];
+  return h('div', { class: 'brand' },
+    linkHome
+      ? h('a', { class: 'logo', href: '#/report', 'aria-label': 'Say No More home' }, logo)
+      : h('div', { class: 'logo' }, logo),
+    h('small', { class: 'credit' }, 'powered by ',
+      h('a', { href: 'https://kranthikiran.com', target: '_blank', rel: 'noopener noreferrer' }, 'kk')),
+  );
+}
+
 export function svg(tag: string, attrs: Record<string, string | number>, ...children: SVGElement[]): SVGElement {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));

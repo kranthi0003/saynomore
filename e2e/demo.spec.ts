@@ -35,6 +35,31 @@ test('landing page links to the demo and install guide @mobile', async ({ page }
   await expect(install).toBeInViewport();
 });
 
+test('sample savings and AI examples work without sending data @mobile', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const calls: string[] = [];
+  page.on('request', (request) => {
+    if (['fetch', 'xhr'].includes(request.resourceType())) calls.push(request.url());
+  });
+  await page.goto(demoUrl);
+  const total = page.getByRole('status', { name: 'Estimated savings' });
+  await expect(total).toHaveText('₹2,988 / year');
+  await page.getByRole('checkbox', { name: /gym plan/ }).check();
+  await expect(total).toHaveText('₹14,976 / year');
+  for (const item of await page.getByRole('checkbox').all()) await item.uncheck();
+  await expect(total).toHaveText('₹0 / year');
+  const ai = page.getByRole('region', { name: /Give AI/ });
+  await expect(ai.getByText(/Low confidence/)).toBeVisible();
+  await ai.getByRole('button', { name: 'Compare' }).press('Enter');
+  await expect(ai.getByText(/Ad-supported tier/)).toBeVisible();
+  await expect(ai.getByText(/Low confidence/)).toBeHidden();
+  await ai.getByRole('button', { name: 'Draft' }).click();
+  await expect(ai.getByText(/Subject: Refund/)).toBeVisible();
+  await expect(ai.getByRole('button', { pressed: true })).toHaveText('Draft');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  expect(calls).toEqual([]);
+});
+
 test('subscription spending distinguishes actual charges from estimates @mobile', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-26T12:00:00Z'));
   await page.goto(`${demoUrl}demo/`);

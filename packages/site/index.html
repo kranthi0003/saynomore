@@ -12,9 +12,13 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="logo" href="./"><img src="./favicon.svg" alt="" />Say No More</a>
+      <div class="brand">
+        <a class="logo" href="./"><img src="./favicon.svg" alt="" />Say No More</a>
+        <small class="credit">powered by <a href="https://kranthikiran.com" target="_blank" rel="noopener noreferrer">kk</a></small>
+      </div>
       <nav aria-label="Main">
         <a href="#how">How it works</a>
+        <a href="#ai">AI assistants</a>
         <a href="#privacy">Privacy</a>
         <a href="./docs/" class="docs-link">Docs</a>
         <a href="#install">Download</a>
@@ -25,7 +29,7 @@
     <main id="main">
       <section class="hero">
         <h1>Find the subscriptions you forgot.</h1>
-        <p>Spot price hikes and double charges in your bank statements. Decide what to keep, all on your own server.</p>
+        <p>Spot price hikes, double charges and trials that turned into bills. Review them on your own machine without linking a bank account.</p>
         <div class="cta">
           <a class="btn btn-primary" href="./demo/">Try the demo →</a>
           <a class="btn" href="#install">Download / Self-host</a>
@@ -42,10 +46,101 @@
       <section class="section" id="how">
         <h2>How it works</h2>
         <ol class="steps">
-          <li><h3>Import a statement</h3><p>Use a few months of bank or card transactions. CSV works best. Text PDFs are in beta.</p></li>
-          <li><h3>Review the charges</h3><p>See what changed, from a trial that turned into a paid plan to an upcoming annual renewal.</p></li>
-          <li><h3>Make a plan</h3><p>Choose what to keep, cancel or downgrade. Get cancellation steps, email drafts and reminders.</p></li>
+          <li><h3>Import a statement</h3><p>Drop in a few months of bank or card transactions. CSV works best. Text PDFs are in beta. Overlapping exports? Matching rows are skipped.</p></li>
+          <li><h3>Review the charges</h3><p>Compare your monthly estimate with actual payments. Open a subscription to see the dates, amounts and statement text behind each flag.</p></li>
+          <li><h3>Make a plan</h3><p>Keep, cancel or downgrade. Get the provider’s cancellation steps where available, copy a draft, or put a reminder on your calendar.</p></li>
         </ol>
+        <p><a href="./docs/flags/">See all eight things we check for →</a></p>
+      </section>
+
+      <section class="section split" id="examples" aria-labelledby="examples-title">
+        <div>
+          <span class="eyebrow">Try a sample plan</span>
+          <h2 id="examples-title">Which ones would you cut?</h2>
+          <p>A second music app might be worth it. A gym trial you used once might not. Pick the changes you’d make to see the difference over a year.</p>
+          <p class="small">Illustrative prices from a sample budget. Nothing here changes an account.</p>
+        </div>
+        <form class="sample-plan" aria-label="Sample savings calculator">
+          <fieldset>
+            <legend>Changes to monthly bills</legend>
+            <label>
+              <input type="checkbox" value="150" checked />
+              <span>Downgrade streaming<small>Bring a ₹649 plan back to ₹499</small></span>
+              <strong>₹150</strong>
+            </label>
+            <label>
+              <input type="checkbox" value="99" checked />
+              <span>Drop the second music app<small>Keep the one with your playlists</small></span>
+              <strong>₹99</strong>
+            </label>
+            <label>
+              <input type="checkbox" value="999" />
+              <span>Cancel an unused gym plan<small>A ₹99 trial turned into a monthly bill</small></span>
+              <strong>₹999</strong>
+            </label>
+          </fieldset>
+          <div class="plan-total">
+            <span>Estimated savings</span>
+            <output aria-label="Estimated savings">₹2,988 / year</output>
+          </div>
+        </form>
+      </section>
+
+      <section class="section split" id="ai" aria-labelledby="ai-title">
+        <div>
+          <span class="eyebrow">Optional AI</span>
+          <h2 id="ai-title">Give AI a small job.</h2>
+          <p>AI is off by default. The app can find recurring charges on its own. Ask an assistant to identify a merchant, compare cheaper plans or draft a refund request.</p>
+          <p>Run Ollama locally or use your own key with Anthropic or an OpenAI-compatible provider. Review the prompt and destination before you send. You decide whether to use the suggestion, send the email or cancel the plan.</p>
+          <p><a href="./docs/ai/">What each request includes →</a></p>
+        </div>
+        <div class="ai-preview">
+          <div class="ai-choices" role="group" aria-label="AI examples">
+            <button aria-pressed="true" aria-controls="identify">Identify</button>
+            <button aria-pressed="false" aria-controls="compare">Compare</button>
+            <button aria-pressed="false" aria-controls="draft">Draft</button>
+          </div>
+          <div aria-live="polite">
+            <article id="identify">
+              <h3>Who’s charging me ₹349 a month?</h3>
+              <code>PAYU*KLARITY DIGITAL PVT</code>
+              <p><strong>Possibly Klarity Digital · Low confidence</strong><br />PayU may be the payment processor. Look for a ₹349 receipt from Klarity Digital on the same date before renaming the charge.</p>
+            </article>
+            <article id="compare" hidden>
+              <h3>Do I need a paid music plan?</h3>
+              <code>Music streaming · ₹119 / month · India</code>
+              <p><strong>Ad-supported tier · ₹0</strong><br />A free plan could save ₹1,428 a year, but you may lose offline playback. If you listen on your commute, check whether your mobile plan includes music first.</p>
+            </article>
+            <article id="draft" hidden>
+              <h3>Help me ask for a refund.</h3>
+              <code>Fitness trial · ₹99 → ₹999</code>
+              <p><strong>Subject: Refund for my 10 June renewal</strong><br />Hi, my trial converted to a ₹999 subscription on 10 June. I didn’t intend to continue. Could you stop future renewals, review the charge for a refund and confirm by email?</p>
+            </article>
+          </div>
+          <small>Illustrative replies. This preview makes no AI calls.</small>
+        </div>
+      </section>
+
+      <section class="section split" id="why">
+        <div>
+          <span class="eyebrow">Why Say No More?</span>
+          <h2>A closer look at recurring bills.</h2>
+          <p>Your annual streaming plan costs ₹1,499. That’s about ₹125 a month in your budget, but the full bill lands at once. See both views and set a reminder before the next renewal.</p>
+        </div>
+        <div class="differences">
+          <div>
+            <h3>Less upkeep than a spreadsheet</h3>
+            <p>Start from charges that actually happened. No need to remember which trials you started or type in every renewal date.</p>
+          </div>
+          <div>
+            <h3>No ongoing bank connection</h3>
+            <p>Unlike a linked bank feed, this is a snapshot you control. You’ll need to import a fresh statement to see new activity.</p>
+          </div>
+          <div>
+            <h3>A next step for each charge</h3>
+            <p>Two payments to the same store could be two accounts. Check the evidence first, then use the <a href="./docs/cancel-kit/">cancel kit</a> or mark the charge as worth keeping.</p>
+          </div>
+        </div>
       </section>
 
       <section class="section split" id="install">
@@ -121,9 +216,32 @@ docker compose exec ollama ollama pull llama3.1:8b</pre>
           </details>
         </div>
       </section>
+      <section class="section split" id="roadmap">
+        <div>
+          <span class="eyebrow">Looking ahead</span>
+          <h2>What could come next?</h2>
+          <p>These are ideas for future versions, not features you can use today.</p>
+          <p><a href="https://github.com/kranthi0003/saynomore/issues">Suggest a feature on GitHub ↗</a></p>
+        </div>
+        <div class="differences">
+          <div>
+            <h3>A follow-up agent</h3>
+            <p>After your next import, compare new payments with the cancellations you checked off. Flag a repeat charge and pull together the dates for a follow-up email.</p>
+          </div>
+          <div>
+            <h3>A renewal calendar</h3>
+            <p>See annual renewals in one timeline so you can plan for an expensive month before the bills land.</p>
+          </div>
+          <div>
+            <h3>More bank formats</h3>
+            <p>Recognize more regional exports without manual mapping. You can <a href="./docs/contributing/">contribute a preset</a> with made-up transactions.</p>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="foot">
       <span>Say No More · Open source under MIT</span>
+      <a href="./docs/changelog/">What’s new</a>
       <a href="https://github.com/kranthi0003/saynomore">View source ↗</a>
     </footer>
     <script type="module" src="./src/main.ts"></script>
